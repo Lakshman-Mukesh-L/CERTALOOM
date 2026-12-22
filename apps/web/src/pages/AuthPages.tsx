@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Award, CheckCircle2, Mail } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import {
   resetPasswordSchema,
   signInSchema,
@@ -12,11 +12,15 @@ import {
   type SignUpInput,
 } from '@certaloom/shared';
 import { resetPassword, signIn, signUp } from '@certaloom/services';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from '@certaloom/ui';
+import { Button, Input } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
+import { Logo } from '../components/Logo';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = (location.state as { from?: string } | null)?.from ?? '/dashboard';
   const [serverError, setServerError] = useState<string | null>(null);
   const {
     register,
@@ -28,7 +32,7 @@ export function LoginPage() {
     setServerError(null);
     try {
       await signIn(supabase, values);
-      navigate('/dashboard');
+      navigate(returnTo, { replace: true });
     } catch (err) {
       setServerError(err instanceof Error ? err.message : 'Unable to sign in.');
     }
@@ -36,10 +40,10 @@ export function LoginPage() {
 
   return (
     <AuthShell
-      title="Welcome back"
-      description="Sign in to access your private certificate vault."
+      title="Sign in"
+      description="Open your certificate vault."
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {serverError && <ErrorBanner message={serverError} />}
         <Input
           label="Email"
@@ -53,14 +57,13 @@ export function LoginPage() {
           label="Password"
           type="password"
           autoComplete="current-password"
-          placeholder="••••••••"
           error={errors.password?.message}
           {...register('password')}
         />
         <div className="flex items-center justify-end">
           <Link
             to="/forgot-password"
-            className="text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+            className="text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             Forgot password?
           </Link>
@@ -69,9 +72,9 @@ export function LoginPage() {
           Sign in
         </Button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-8 text-sm text-muted">
         New to CERTALOOM?{' '}
-        <Link to="/register" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+        <Link to="/register" className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           Create an account
         </Link>
       </p>
@@ -108,18 +111,18 @@ export function RegisterPage() {
     return (
       <AuthShell
         title="Verify your email"
-        description="We sent a confirmation link to activate your account."
+        description="We sent you a link to confirm your address."
       >
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-wash text-ink">
             <Mail className="h-6 w-6" />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Open the verification link in your inbox, then sign in to start uploading certificates.
+          <p className="text-sm text-muted">
+            Open the link in that email, then sign in to add your first certificate.
           </p>
           <Link to="/login" className="block">
             <Button variant="outline" className="w-full">
-              Back to Sign in
+              Back to sign in
             </Button>
           </Link>
         </div>
@@ -130,14 +133,14 @@ export function RegisterPage() {
   return (
     <AuthShell
       title="Create your account"
-      description="Start building your private, organized certificate vault."
+      description="Your vault is private to you from the first upload."
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {serverError && <ErrorBanner message={serverError} />}
         <Input
           label="Full name"
           autoComplete="name"
-          placeholder="Jordan Patel"
+          placeholder="Your full name"
           error={errors.fullName?.message}
           {...register('fullName')}
         />
@@ -153,7 +156,7 @@ export function RegisterPage() {
           label="Password"
           type="password"
           autoComplete="new-password"
-          placeholder="At least 8 chars with a letter & number"
+          hint="At least 8 characters, with a letter and a number"
           error={errors.password?.message}
           {...register('password')}
         />
@@ -161,9 +164,9 @@ export function RegisterPage() {
           Create account
         </Button>
       </form>
-      <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
+      <p className="mt-8 text-sm text-muted">
         Already have an account?{' '}
-        <Link to="/login" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
+        <Link to="/login" className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
           Sign in
         </Link>
       </p>
@@ -192,25 +195,25 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthShell
-      title="Reset password"
-      description="Enter your email and we will send a recovery link."
+      title="Reset your password"
+      description="Enter your email and we will send you a reset link."
     >
       {sent ? (
         <div className="space-y-4 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-muted">
             If an account exists for that email, a password reset link is on its way.
           </p>
           <Link to="/login" className="block">
             <Button variant="outline" className="w-full">
-              Return to Sign in
+              Back to sign in
             </Button>
           </Link>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           {serverError && <ErrorBanner message={serverError} />}
           <Input
             label="Email"
@@ -223,9 +226,9 @@ export function ForgotPasswordPage() {
           <Button type="submit" className="w-full" loading={isSubmitting}>
             Send reset link
           </Button>
-          <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-            <Link to="/login" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
-              Back to Sign in
+          <p className="text-center text-sm text-muted">
+            <Link to="/login" className="font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+              Back to sign in
             </Link>
           </p>
         </form>
@@ -244,28 +247,38 @@ function AuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-950">
-      <Link to="/" className="mb-8 flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#172B4D] text-white shadow-sm dark:bg-[#315B85]">
-          <Award className="h-5 w-5" />
+    <div className="grid min-h-screen bg-paper lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+      {/* Black panel: the brand statement, shown beside the form on large screens. */}
+      <aside className="surface-black relative hidden flex-col justify-between bg-ink p-12 text-paper dark:border-r dark:border-white/15 lg:flex">
+        <Link to="/" aria-label="CERTALOOM home">
+          <Logo tone="inverse" />
+        </Link>
+        <div>
+          <p className="max-w-md font-serif text-[2.5rem] leading-[1.1] tracking-display">
+            Your credentials, in one private record.
+          </p>
+          <ul className="mt-8 space-y-3 text-[15px] text-paper/70">
+            <li>Store certificates as PDF, PNG or JPG.</li>
+            <li>See what expires in the next 60 days.</li>
+            <li>Share only the records you choose.</li>
+          </ul>
         </div>
-        <div className="flex flex-col leading-none">
-          <span className="text-lg font-bold tracking-[0.06em] text-[#172033] dark:text-white">
-            CERTALOOM
-          </span>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
-            Credentials. Connected.
-          </span>
-        </div>
-      </Link>
+        <p className="text-sm text-paper/60">CERTALOOM. Credentials, connected.</p>
+      </aside>
 
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-xl">{title}</CardTitle>
-          <CardDescription>{description}</CardDescription>
-        </CardHeader>
-        <CardContent>{children}</CardContent>
-      </Card>
+      <div className="flex flex-col px-4 py-8 sm:px-8">
+        <div className="mb-12 flex items-center justify-between lg:mb-0 lg:justify-end">
+          <Link to="/" className="lg:hidden" aria-label="CERTALOOM home">
+            <Logo />
+          </Link>
+          <ThemeToggle withLabel />
+        </div>
+        <main className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center pb-12">
+          <h1 className="font-serif text-[2.25rem] leading-tight tracking-display">{title}</h1>
+          <p className="mb-8 mt-2 text-muted">{description}</p>
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
@@ -274,7 +287,7 @@ function ErrorBanner({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+      className="rounded border border-[#C42B1C]/30 bg-[#FDECEA] px-3 py-2.5 text-sm text-[#A82417] dark:bg-[#FF7A6B]/10 dark:text-[#FF7A6B]"
     >
       {message}
     </div>

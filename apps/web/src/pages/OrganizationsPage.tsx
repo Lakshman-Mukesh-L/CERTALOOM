@@ -17,8 +17,8 @@ export function OrganizationsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Organizations
+        <h1 className="page-title">
+          Issuers
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Verified issuing organizations and their official certification portals.
@@ -26,18 +26,18 @@ export function OrganizationsPage() {
       </div>
 
       <div className="relative max-w-md">
-        <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500 dark:text-slate-400" />
         <input
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search organizations, industry, country..."
-          className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+          className="h-9 w-full rounded-lg border border-slate-300 bg-paper pl-9 pr-3 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
         />
       </div>
 
       {isLoading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading organizations...</div>
+        <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading organizations...</div>
       ) : organizations.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
@@ -56,9 +56,9 @@ export function OrganizationsPage() {
             <Link key={org.id} to={`/organizations/${org.slug}`}>
               <Card className="h-full transition-shadow hover:shadow-md">
                 <CardContent className="p-5">
-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                  <h2 className="text-base font-semibold text-slate-900 dark:text-white">
                     {org.name}
-                  </h3>
+                  </h2>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {[org.industry, org.country].filter(Boolean).join(' · ') || 'Issuing organization'}
                   </p>
@@ -67,7 +67,7 @@ export function OrganizationsPage() {
                       {org.description}
                     </p>
                   )}
-                  <p className="mt-3 text-[11px] text-slate-400">
+                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
                     Reviewed {formatDate(org.last_reviewed_at)}
                   </p>
                 </CardContent>
@@ -88,11 +88,11 @@ export function OrganizationDetailPage() {
     enabled: Boolean(slug),
   });
 
-  if (isLoading) return <div className="py-12 text-center text-sm text-slate-500">Loading...</div>;
+  if (isLoading) return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading...</div>;
   if (!data?.organization) {
     return (
       <Card>
-        <CardContent className="py-16 text-center text-sm text-slate-500">
+        <CardContent className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">
           Organization not found.
         </CardContent>
       </Card>
@@ -107,29 +107,29 @@ export function OrganizationDetailPage() {
         to="/organizations"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Organizations
+        <ArrowLeft className="h-4 w-4" /> Back to issuers
       </Link>
 
       <Card>
         <CardContent className="p-6 space-y-3">
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{org.name}</h1>
+          <h1 className="page-title">{org.name}</h1>
           <p className="text-sm text-slate-600 dark:text-slate-400">
             {org.description || 'No description provided yet.'}
           </p>
           <div className="flex flex-wrap gap-4 pt-2 text-xs">
             {org.website_url && (
-              <a href={org.website_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#315B85] hover:underline dark:text-[#8FAFD0]">
-                Official Website <ExternalLink className="h-3 w-3" />
+              <a href={org.website_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                Official website <ExternalLink className="h-3 w-3" />
               </a>
             )}
             {org.certification_portal_url && (
-              <a href={org.certification_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#315B85] hover:underline dark:text-[#8FAFD0]">
-                Certification Portal <ExternalLink className="h-3 w-3" />
+              <a href={org.certification_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                Certification portal <ExternalLink className="h-3 w-3" />
               </a>
             )}
             {org.verification_portal_url && (
-              <a href={org.verification_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#315B85] hover:underline dark:text-[#8FAFD0]">
-                Verification Portal <ExternalLink className="h-3 w-3" />
+              <a href={org.verification_portal_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+                Verification portal <ExternalLink className="h-3 w-3" />
               </a>
             )}
           </div>
@@ -141,7 +141,7 @@ export function OrganizationDetailPage() {
       </h2>
 
       {programmes.length === 0 ? (
-        <p className="text-sm text-slate-500">No published programmes linked to this organization yet.</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">No published programmes linked to this organization yet.</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {programmes.map((p) => (
@@ -154,7 +154,7 @@ export function OrganizationDetailPage() {
                       : PRICING_CLASSIFICATION_LABELS.pricing_unknown}
                   </Badge>
                   <h3 className="font-semibold text-slate-900 dark:text-white">{p.title}</h3>
-                  <p className="text-xs text-slate-500">{p.difficulty}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{p.difficulty}</p>
                 </CardContent>
               </Card>
             </Link>

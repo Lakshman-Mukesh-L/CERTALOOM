@@ -32,7 +32,7 @@ export function CertificationProgrammeDetailPage() {
   });
 
   if (isLoading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading certification...</div>;
+    return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading certification...</div>;
   }
 
   if (!cert) {
@@ -43,7 +43,7 @@ export function CertificationProgrammeDetailPage() {
             Certification not found
           </p>
           <Link to="/explore" className="mt-4 inline-block">
-            <Button variant="outline">Back to Explore</Button>
+            <Button variant="outline">Back to certifications</Button>
           </Link>
         </CardContent>
       </Card>
@@ -73,7 +73,7 @@ export function CertificationProgrammeDetailPage() {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Explore
+          Back to certifications
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -81,7 +81,7 @@ export function CertificationProgrammeDetailPage() {
             <Bookmark className="h-4 w-4" /> Save
           </Button>
           <Button variant="secondary" size="sm" onClick={() => handleAddToPlan('planned')}>
-            <BookOpenCheck className="h-4 w-4" /> Add to Plan
+            <BookOpenCheck className="h-4 w-4" /> Add to plan
           </Button>
           <Button size="sm" onClick={() => handleAddToPlan('in_progress')}>
             Mark as Pursuing
@@ -95,7 +95,7 @@ export function CertificationProgrammeDetailPage() {
       </div>
 
       {message && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           {message}
         </div>
       )}
@@ -108,11 +108,11 @@ export function CertificationProgrammeDetailPage() {
               <Badge variant="neutral">{cert.difficulty}</Badge>
               <Badge variant="neutral">{CREDENTIAL_TYPE_LABELS[cert.credential_type]}</Badge>
             </div>
-            <CardTitle className="mt-2 text-2xl">{cert.title}</CardTitle>
+            <h1 className="mt-3 font-serif text-[1.875rem] leading-tight tracking-display">{cert.title}</h1>
             {cert.organization && (
               <Link
                 to={`/organizations/${cert.organization.slug}`}
-                className="text-sm font-medium text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+                className="text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
               >
                 {cert.organization.name}
               </Link>
@@ -121,7 +121,7 @@ export function CertificationProgrammeDetailPage() {
           <CardContent className="space-y-6">
             {cert.description && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Overview</h3>
+                <h2 className="text-sm font-semibold text-ink">Overview</h2>
                 <p className="mt-1.5 whitespace-pre-line text-sm text-slate-700 dark:text-slate-300">
                   {cert.description}
                 </p>
@@ -130,7 +130,7 @@ export function CertificationProgrammeDetailPage() {
 
             {cert.skills.length > 0 && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Skills Covered</h3>
+                <h2 className="text-sm font-semibold text-ink">Skills covered</h2>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {cert.skills.map((skill) => (
                     <Badge key={skill} variant="neutral">
@@ -143,7 +143,7 @@ export function CertificationProgrammeDetailPage() {
 
             {cert.prerequisites.length > 0 && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Prerequisites</h3>
+                <h2 className="text-sm font-semibold text-ink">Prerequisites</h2>
                 <ul className="mt-1.5 list-disc pl-5 text-sm text-slate-700 dark:text-slate-300 space-y-1">
                   {cert.prerequisites.map((p) => (
                     <li key={p}>{p}</li>
@@ -154,21 +154,21 @@ export function CertificationProgrammeDetailPage() {
 
             {cert.eligibility && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Eligibility</h3>
+                <h2 className="text-sm font-semibold text-ink">Eligibility</h2>
                 <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{cert.eligibility}</p>
               </section>
             )}
 
             {cert.examination_details && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Examination Details</h3>
+                <h2 className="text-sm font-semibold text-ink">Examination details</h2>
                 <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{cert.examination_details}</p>
               </section>
             )}
 
             {cert.sources && cert.sources.length > 0 && (
               <section>
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Official Sources & Evidence</h3>
+                <h2 className="text-sm font-semibold text-ink">Official sources & evidence</h2>
                 <ul className="mt-2 space-y-2">
                   {cert.sources.map((src) => (
                     <li key={src.id} className="rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-800">
@@ -176,7 +176,7 @@ export function CertificationProgrammeDetailPage() {
                         href={src.source_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+                        className="inline-flex items-center gap-1 font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                       >
                         {src.source_title} <ExternalLink className="h-3 w-3" />
                       </a>
@@ -184,7 +184,7 @@ export function CertificationProgrammeDetailPage() {
                         <p className="mt-1 text-slate-500 dark:text-slate-400">{src.evidence_notes}</p>
                       )}
                       {src.checked_at && (
-                        <p className="mt-1 text-[11px] text-slate-400">Checked {formatDate(src.checked_at)}</p>
+                        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Checked {formatDate(src.checked_at)}</p>
                       )}
                     </li>
                   ))}
@@ -197,7 +197,7 @@ export function CertificationProgrammeDetailPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Pricing Breakdown</CardTitle>
+              <CardTitle>Pricing breakdown</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <Badge variant={pricing?.pricing_classification === 'completely_free' ? 'success' : 'info'}>
@@ -221,7 +221,7 @@ export function CertificationProgrammeDetailPage() {
                 <p className="text-xs text-slate-500 dark:text-slate-400 pt-1">{pricing.pricing_notes}</p>
               )}
 
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Last verified: {pricing?.verified_at ? formatDate(pricing.verified_at) : 'Not yet verified'}
               </p>
             </CardContent>
@@ -229,7 +229,7 @@ export function CertificationProgrammeDetailPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Programme Info</CardTitle>
+              <CardTitle>Programme info</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-sm">
               <Row label="Duration" value={cert.estimated_duration || 'Unknown'} />
@@ -242,14 +242,14 @@ export function CertificationProgrammeDetailPage() {
                 {cert.official_url && (
                   <a href={cert.official_url} target="_blank" rel="noopener noreferrer" className="block">
                     <Button className="w-full" size="sm">
-                      Official Programme <ExternalLink className="h-3.5 w-3.5" />
+                      Official programme <ExternalLink className="h-3.5 w-3.5" />
                     </Button>
                   </a>
                 )}
                 {cert.exam_url && (
                   <a href={cert.exam_url} target="_blank" rel="noopener noreferrer" className="block">
                     <Button variant="outline" className="w-full" size="sm">
-                      Exam Information <ExternalLink className="h-3.5 w-3.5" />
+                      Exam information <ExternalLink className="h-3.5 w-3.5" />
                     </Button>
                   </a>
                 )}

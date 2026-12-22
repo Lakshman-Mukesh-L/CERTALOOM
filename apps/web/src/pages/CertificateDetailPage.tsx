@@ -52,7 +52,7 @@ export function CertificateDetailPage() {
   }, [cert?.file_path]);
 
   if (isLoading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Loading certificate...</div>;
+    return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading certificate...</div>;
   }
 
   if (!cert) {
@@ -66,7 +66,7 @@ export function CertificateDetailPage() {
             It may have been deleted or belongs to another account.
           </p>
           <Link to="/vault" className="mt-4 inline-block">
-            <Button variant="outline">Back to Vault</Button>
+            <Button variant="outline">Back to vault</Button>
           </Link>
         </CardContent>
       </Card>
@@ -90,7 +90,7 @@ export function CertificateDetailPage() {
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Vault
+          Back to vault
         </Link>
 
         <div className="flex items-center gap-2">
@@ -106,7 +106,7 @@ export function CertificateDetailPage() {
             <Edit3 className="h-4 w-4" />
             Edit
           </Button>
-          <Button variant="danger" size="sm" onClick={handleDelete}>
+          <Button variant="ghost" size="sm" onClick={handleDelete} className="text-[#C42B1C] hover:bg-[#FDECEA] hover:text-[#A82417] dark:text-[#FF7A6B] dark:hover:bg-[#FF7A6B]/10">
             <Trash2 className="h-4 w-4" />
             Delete
           </Button>
@@ -120,11 +120,11 @@ export function CertificateDetailPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="info">{cert.category}</Badge>
               <Badge variant={cert.verification_status === 'verified' ? 'success' : 'neutral'}>
-                {cert.verification_status}
+                <span className="capitalize">{cert.verification_status}</span>
               </Badge>
-              <Badge variant="neutral">{cert.visibility}</Badge>
+              <Badge variant="neutral"><span className="capitalize">{cert.visibility}</span></Badge>
             </div>
-            <CardTitle className="mt-2 text-2xl">{cert.title}</CardTitle>
+            <h1 className="mt-3 font-serif text-[1.875rem] leading-tight tracking-display">{cert.title}</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">{cert.issuer}</p>
           </CardHeader>
           <CardContent>
@@ -151,7 +151,7 @@ export function CertificateDetailPage() {
 
             {cert.description && (
               <div className="mt-5">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                <h4 className="text-sm font-semibold text-ink">
                   Description
                 </h4>
                 <p className="mt-1.5 whitespace-pre-line text-sm text-slate-700 dark:text-slate-300">
@@ -165,17 +165,17 @@ export function CertificateDetailPage() {
         {/* Metadata Sidebar */}
         <Card>
           <CardHeader>
-            <CardTitle>Credential Metadata</CardTitle>
+            <CardTitle>Details</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <MetaRow label="Credential ID" value={cert.credential_id || '—'} />
             <MetaRow label="Type" value={CREDENTIAL_TYPE_LABELS[cert.credential_type]} />
-            <MetaRow label="Issue Date" value={formatDate(cert.issue_date)} />
-            <MetaRow label="Expiry Date" value={formatDate(cert.expiry_date)} />
-            <MetaRow label="Metadata Source" value={cert.metadata_source === 'ai' ? 'AI Assisted' : 'Manual'} />
-            <MetaRow label="File Type" value={cert.file_type || '—'} />
-            <MetaRow label="File Size" value={formatBytes(cert.file_size_bytes)} />
-            <MetaRow label="Added On" value={formatDate(cert.created_at)} />
+            <MetaRow label="Issue date" value={formatDate(cert.issue_date)} />
+            <MetaRow label="Expiry date" value={formatDate(cert.expiry_date)} />
+            <MetaRow label="Metadata source" value={cert.metadata_source === 'ai' ? 'AI Assisted' : 'Manual'} />
+            <MetaRow label="File type" value={cert.file_type || '—'} />
+            <MetaRow label="File size" value={formatBytes(cert.file_size_bytes)} />
+            <MetaRow label="Added on" value={formatDate(cert.created_at)} />
 
             {cert.credential_url && (
               <div className="pt-2">
@@ -183,9 +183,9 @@ export function CertificateDetailPage() {
                   href={cert.credential_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-rule bg-wash px-3 py-2 text-xs font-medium text-ink hover:bg-indigo-100"
                 >
-                  Open Verification URL
+                  Open verification URL
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>

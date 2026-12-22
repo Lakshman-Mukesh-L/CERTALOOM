@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Sparkles } from 'lucide-react';
 import {
   DIFFICULTY_LEVELS,
   type DifficultyLevel,
@@ -69,9 +68,8 @@ export function AIAssistantPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          <Sparkles className="h-5 w-5 text-[#315B85]" />
-          AI Learning Assistant
+        <h1 className="page-title">
+          Assistant
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Generate a skill-gap analysis and learning roadmap grounded exclusively in published CERTALOOM database records.
@@ -86,7 +84,7 @@ export function AIAssistantPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Your Learning Profile</CardTitle>
+          <CardTitle>Your learning profile</CardTitle>
           <CardDescription>
             Currently evaluating {catalogue?.items.length ?? 0} published certification programmes.
           </CardDescription>
@@ -148,7 +146,7 @@ export function AIAssistantPage() {
               />
             </div>
             <div className="sm:col-span-2 flex justify-end">
-              <Button type="submit">Generate Recommendations</Button>
+              <Button type="submit">Generate recommendations</Button>
             </div>
           </form>
         </CardContent>
@@ -156,14 +154,14 @@ export function AIAssistantPage() {
 
       {result && (
         <div className="space-y-4">
-          <div className="rounded-lg border border-slate-200 bg-white p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+          <div className="rounded-lg border border-slate-200 bg-paper p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
             {result.disclaimer}
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Card>
               <CardHeader>
-                <CardTitle className="text-sm">Your Declared Skills</CardTitle>
+                <CardTitle className="text-sm">Your declared skills</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-1.5">
                 {result.declaredSkills.length > 0 ? (
@@ -173,7 +171,7 @@ export function AIAssistantPage() {
                     </Badge>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-500">None entered.</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">None entered.</p>
                 )}
               </CardContent>
             </Card>
@@ -189,7 +187,7 @@ export function AIAssistantPage() {
                     </Badge>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Add published certifications to surface skill gaps.
                   </p>
                 )}
@@ -199,7 +197,7 @@ export function AIAssistantPage() {
 
           {result.recommendations.length === 0 ? (
             <Card>
-              <CardContent className="py-10 text-center text-sm text-slate-500">
+              <CardContent className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
                 No published certifications are currently in the database to recommend. Add verified programmes via Administration first.
               </CardContent>
             </Card>
@@ -210,20 +208,20 @@ export function AIAssistantPage() {
                   <CardContent className="p-5 space-y-2">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <span className="text-xs font-semibold text-[#315B85] dark:text-[#8FAFD0]">
+                        <span className="text-xs font-semibold text-ink">
                           Step {rec.sequenceOrder}
                         </span>
                         <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                           {rec.title}
                         </h3>
-                        <p className="text-xs text-slate-500">{rec.organizationName}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{rec.organizationName}</p>
                       </div>
                       <Button size="sm" variant="secondary" onClick={() => handleAddConfirmed(rec.certificationId)}>
-                        Add to Learning Plan
+                        Add to learning plan
                       </Button>
                     </div>
                     <p className="text-sm text-slate-600 dark:text-slate-400">{rec.relevanceReason}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       <strong>{rec.pricingLabel}</strong> · {rec.estimatedCostSummary}
                       {rec.estimatedDuration ? ` · Duration: ${rec.estimatedDuration}` : ''}
                     </p>

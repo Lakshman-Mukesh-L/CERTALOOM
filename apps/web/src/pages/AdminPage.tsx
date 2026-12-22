@@ -41,7 +41,7 @@ export function AdminPage() {
   });
 
   if (rolesLoading) {
-    return <div className="py-12 text-center text-sm text-slate-500">Checking permissions...</div>;
+    return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Checking permissions...</div>;
   }
 
   if (!isPrivileged) {
@@ -91,8 +91,8 @@ export function AdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Administration & Moderation
+        <h1 className="page-title">
+          Admin
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Manage official organizations, review community submissions, and maintain verified listings.
@@ -100,7 +100,7 @@ export function AdminPage() {
       </div>
 
       {message && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
           {message}
         </div>
       )}
@@ -126,7 +126,7 @@ export function AdminPage() {
               onChange={(e) => setOrgWebsite(e.target.value)}
               placeholder="https://..."
             />
-            <Button type="submit">Create Organization</Button>
+            <Button type="submit">Create organization</Button>
           </form>
         </CardContent>
       </Card>
@@ -137,16 +137,16 @@ export function AdminPage() {
         </CardHeader>
         <CardContent>
           {submissions.length === 0 ? (
-            <p className="text-sm text-slate-500">No submissions waiting for review.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">No submissions waiting for review.</p>
           ) : (
             <div className="divide-y divide-slate-200 dark:divide-slate-800">
               {submissions.map((sub) => (
                 <div key={sub.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
                     <p className="font-medium text-slate-900 dark:text-white">{sub.certification_title}</p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {sub.organization_name} ·{' '}
-                      <a href={sub.official_url} target="_blank" rel="noopener noreferrer" className="text-[#315B85] hover:underline">
+                      <a href={sub.official_url} target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
                         Source link
                       </a>
                     </p>

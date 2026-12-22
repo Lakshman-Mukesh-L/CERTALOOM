@@ -103,8 +103,8 @@ export function VaultPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Certificate Vault
+          <h1 className="page-title">
+            Vault
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Search, filter, manage, and download your private credentials.
@@ -118,16 +118,16 @@ export function VaultPage() {
           }}
         >
           <Plus className="h-4 w-4" />
-          Add Certificate
+          Add certificate
         </Button>
       </div>
 
       {actionMessage && (
-        <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-paper px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span>{actionMessage}</span>
           <button
             onClick={() => setActionMessage(null)}
-            className="text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+            className="text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             Dismiss
           </button>
@@ -138,13 +138,13 @@ export function VaultPage() {
       <Card>
         <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6">
           <div className="relative sm:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500 dark:text-slate-400" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search title, issuer, ID..."
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 w-full rounded-lg border border-slate-300 bg-paper pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-rule focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
 
@@ -152,7 +152,7 @@ export function VaultPage() {
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label="Filter by category"
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="all">All categories</option>
             {DEFAULT_CERTIFICATE_CATEGORIES.map((c) => (
@@ -166,7 +166,7 @@ export function VaultPage() {
             value={issuer}
             onChange={(e) => setIssuer(e.target.value)}
             aria-label="Filter by issuer"
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="all">All issuers</option>
             {uniqueIssuers.map((item) => (
@@ -180,7 +180,7 @@ export function VaultPage() {
             value={credentialType}
             onChange={(e) => setCredentialType(e.target.value as CredentialType | '')}
             aria-label="Filter by credential type"
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All types</option>
             {CREDENTIAL_TYPES.map((t) => (
@@ -195,7 +195,7 @@ export function VaultPage() {
               value={verificationStatus}
               onChange={(e) => setVerificationStatus(e.target.value as VerificationStatus | '')}
               aria-label="Filter by status"
-              className="h-9 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 flex-1 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="">Any status</option>
               <option value="verified">Verified</option>
@@ -208,14 +208,14 @@ export function VaultPage() {
               <button
                 onClick={() => setViewMode('grid')}
                 aria-label="Grid view"
-                className={`rounded p-1.5 ${viewMode === 'grid' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300' : 'text-slate-500'}`}
+                className={`rounded p-1.5 ${viewMode === 'grid' ? 'bg-ink text-paper' : 'text-slate-500'}`}
               >
                 <Grid3X3 className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setViewMode('list')}
                 aria-label="List view"
-                className={`rounded p-1.5 ${viewMode === 'list' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300' : 'text-slate-500'}`}
+                className={`rounded p-1.5 ${viewMode === 'list' ? 'bg-ink text-paper' : 'text-slate-500'}`}
               >
                 <List className="h-4 w-4" />
               </button>
@@ -223,12 +223,13 @@ export function VaultPage() {
           </div>
 
           <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-6">
-            <label className="text-xs text-slate-500 dark:text-slate-400">Issued from:</label>
+            <label htmlFor="vault-issued-from" className="text-sm text-muted">Issued from</label>
             <input
+              id="vault-issued-from"
               type="date"
               value={issueDateFrom}
               onChange={(e) => setIssueDateFrom(e.target.value)}
-              className="h-8 rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 rounded border border-slate-300 bg-paper px-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {(search || category !== 'all' || issuer !== 'all' || credentialType || verificationStatus || issueDateFrom) && (
               <button
@@ -240,7 +241,7 @@ export function VaultPage() {
                   setVerificationStatus('');
                   setIssueDateFrom('');
                 }}
-                className="ml-auto text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                className="ml-auto text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
               >
                 Clear filters
               </button>
@@ -258,9 +259,9 @@ export function VaultPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-16 text-center">
             <FileText className="h-10 w-10 text-slate-300 dark:text-slate-600" />
-            <h3 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="mt-3 text-base font-semibold text-slate-900 dark:text-white">
               No certificates found
-            </h3>
+            </h2>
             <p className="mt-1 max-w-sm text-sm text-slate-500 dark:text-slate-400">
               Add your first credential or adjust your active filters.
             </p>
@@ -272,7 +273,7 @@ export function VaultPage() {
               }}
             >
               <Plus className="h-4 w-4" />
-              Add Certificate
+              Add certificate
             </Button>
           </CardContent>
         </Card>
@@ -284,14 +285,14 @@ export function VaultPage() {
                 <div className="flex items-start justify-between gap-2">
                   <Badge variant="info">{cert.category}</Badge>
                   <Badge variant={statusVariant(cert.verification_status)}>
-                    {cert.verification_status}
+                    <span className="capitalize">{cert.verification_status}</span>
                   </Badge>
                 </div>
 
                 <Link to={`/vault/${cert.id}`} className="mt-3 block">
-                  <h3 className="line-clamp-2 text-base font-semibold text-slate-900 hover:text-indigo-600 dark:text-white dark:hover:text-indigo-400">
+                  <h2 className="line-clamp-2 text-base font-semibold text-slate-900 hover:underline hover:underline-offset-4 dark:text-white">
                     {cert.title}
-                  </h3>
+                  </h2>
                 </Link>
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{cert.issuer}</p>
 
@@ -314,7 +315,7 @@ export function VaultPage() {
               <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5 dark:border-slate-800">
                 <Link
                   to={`/vault/${cert.id}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                 >
                   <Eye className="h-3.5 w-3.5" /> View
                 </Link>
@@ -323,7 +324,7 @@ export function VaultPage() {
                     <button
                       onClick={() => handleDownload(cert)}
                       title="Download original"
-                      className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                      className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white dark:text-slate-400"
                     >
                       <Download className="h-3.5 w-3.5" />
                     </button>
@@ -334,14 +335,14 @@ export function VaultPage() {
                       setModalOpen(true);
                     }}
                     title="Edit"
-                    className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white"
+                    className="rounded p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-white dark:text-slate-400"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => handleDelete(cert)}
                     title="Delete"
-                    className="rounded p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400"
+                    className="rounded p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400 dark:text-slate-400"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -367,7 +368,7 @@ export function VaultPage() {
               {certificates.map((cert) => (
                 <tr key={cert.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
                   <td className="px-4 py-3 font-medium text-slate-900 dark:text-white">
-                    <Link to={`/vault/${cert.id}`} className="hover:text-indigo-600 dark:hover:text-indigo-400">
+                    <Link to={`/vault/${cert.id}`} className="hover:underline hover:underline-offset-4">
                       {cert.title}
                     </Link>
                   </td>
@@ -380,7 +381,7 @@ export function VaultPage() {
                   </td>
                   <td className="px-4 py-3">
                     <Badge variant={statusVariant(cert.verification_status)}>
-                      {cert.verification_status}
+                      <span className="capitalize">{cert.verification_status}</span>
                     </Badge>
                   </td>
                   <td className="px-4 py-3 text-right">
@@ -389,7 +390,7 @@ export function VaultPage() {
                         <button
                           onClick={() => handleDownload(cert)}
                           title="Download"
-                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                         >
                           <Download className="h-3.5 w-3.5" />
                         </button>
@@ -400,14 +401,14 @@ export function VaultPage() {
                           setModalOpen(true);
                         }}
                         title="Edit"
-                        className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => handleDelete(cert)}
                         title="Delete"
-                        className="rounded p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10"
+                        className="rounded p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:text-slate-400"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>

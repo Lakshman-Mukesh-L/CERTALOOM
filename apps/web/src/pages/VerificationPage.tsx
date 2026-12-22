@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle2, Clock, FileUp, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Clock, FileUp } from 'lucide-react';
 import {
   CREDENTIAL_VERIFICATION_LABELS,
   formatDate,
@@ -107,9 +107,8 @@ export function VerificationPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            <ShieldCheck className="h-6 w-6 text-[#315B85]" />
-            Credential Verification
+          <h1 className="page-title">
+            Verification
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Submit earned credentials with evidence for transparent human review. Uploading a file never automatically marks a credential verified.
@@ -118,13 +117,13 @@ export function VerificationPage() {
 
         <Link to="/showcase">
           <Button variant="outline" size="sm">
-            Public Showcase
+            Public showcase
           </Button>
         </Link>
       </div>
 
       {message && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           {message}
         </div>
       )}
@@ -132,7 +131,7 @@ export function VerificationPage() {
       {/* Submission Form */}
       <Card>
         <CardHeader>
-          <CardTitle>Submit Credential for Verification</CardTitle>
+          <CardTitle>Submit credential for verification</CardTitle>
           <CardDescription>Select an existing Vault certificate or enter credential details manually.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -188,12 +187,12 @@ export function VerificationPage() {
             </div>
 
             <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/40">
-              <FileUp className="h-5 w-5 text-[#315B85]" />
+              <FileUp className="h-5 w-5 text-ink" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
                   {evidenceFile ? evidenceFile.name : 'Attach supporting evidence (PDF, PNG, JPG — max 10 MB)'}
                 </p>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Stored privately; accessible only to you and authorized reviewers.
                 </p>
               </div>
@@ -207,7 +206,7 @@ export function VerificationPage() {
 
             <div className="flex justify-end">
               <Button type="submit" loading={submitting}>
-                Submit Verification Request
+                Submit verification request
               </Button>
             </div>
           </form>
@@ -221,9 +220,9 @@ export function VerificationPage() {
         </CardHeader>
         <CardContent>
           {isLoading ? (
-            <p className="py-6 text-sm text-slate-500">Loading requests...</p>
+            <p className="py-6 text-sm text-slate-500 dark:text-slate-400">Loading requests...</p>
           ) : requests.length === 0 ? (
-            <div className="py-8 text-center text-sm text-slate-500">
+            <div className="py-8 text-center text-sm text-slate-500 dark:text-slate-400">
               <Clock className="mx-auto mb-2 h-8 w-8 text-slate-300" />
               No verification requests submitted yet.
             </div>
@@ -240,7 +239,7 @@ export function VerificationPage() {
                       {req.status === 'verified' && <CheckCircle2 className="h-4 w-4 text-emerald-600" />}
                       {req.credential_title}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {req.issuer_name} · Submitted {formatDate(req.submitted_at)}
                     </p>
                   </div>

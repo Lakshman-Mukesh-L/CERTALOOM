@@ -34,11 +34,11 @@ export function VerificationDetailPage() {
     enabled: Boolean(id),
   });
 
-  if (isLoading) return <div className="py-12 text-center text-sm text-slate-500">Loading...</div>;
+  if (isLoading) return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading...</div>;
   if (!req) {
     return (
       <Card>
-        <CardContent className="py-16 text-center text-sm text-slate-500">
+        <CardContent className="py-16 text-center text-sm text-slate-500 dark:text-slate-400">
           Verification request not found or you do not have permission to view it.
         </CardContent>
       </Card>
@@ -98,13 +98,13 @@ export function VerificationDetailPage() {
     <div className="space-y-6">
       <Link
         to="/verification"
-        className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white"
+        className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white dark:text-slate-400"
       >
-        <ArrowLeft className="h-4 w-4" /> Back to Verification
+        <ArrowLeft className="h-4 w-4" /> Back to verification
       </Link>
 
       {notice && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
           {notice}
         </div>
       )}
@@ -115,12 +115,12 @@ export function VerificationDetailPage() {
             <Badge variant={statusBadgeVariant(req.status)}>
               {CREDENTIAL_VERIFICATION_LABELS[req.status]}
             </Badge>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               Method: {req.verification_method.replace('_', ' ')}
             </span>
           </div>
           <CardTitle className="mt-2 text-2xl">{req.credential_title}</CardTitle>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {req.issuer_name} · Issued {formatDate(req.issue_date)}
             {req.verified_at ? ` · Verified ${formatDate(req.verified_at)}` : ''}
           </p>
@@ -133,7 +133,7 @@ export function VerificationDetailPage() {
           )}
 
           {req.status === 'needs_information' && req.user_id === user?.id && (
-            <Button onClick={handleResubmit}>Resubmit for Review</Button>
+            <Button onClick={handleResubmit}>Resubmit for review</Button>
           )}
 
           {req.issuer_verification_url && (
@@ -141,7 +141,7 @@ export function VerificationDetailPage() {
               href={req.issuer_verification_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+              className="inline-flex items-center gap-1 text-sm text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
             >
               Official issuer verification URL <ExternalLink className="h-3.5 w-3.5" />
             </a>
@@ -162,7 +162,7 @@ export function VerificationDetailPage() {
                     <p className="font-medium text-slate-900 dark:text-white">
                       {ev.file_name ?? ev.source_url}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
                       {EVIDENCE_TYPE_LABELS[ev.evidence_type]}
                       {ev.file_size_bytes ? ` · ${formatBytes(ev.file_size_bytes)}` : ''} ·{' '}
                       {formatDate(ev.created_at)}
@@ -170,12 +170,12 @@ export function VerificationDetailPage() {
                   </div>
                   {ev.file_path ? (
                     <Button size="sm" variant="outline" onClick={() => handleOpenFile(ev.file_path!)}>
-                      View File
+                      View file
                     </Button>
                   ) : ev.source_url ? (
                     <a href={ev.source_url} target="_blank" rel="noopener noreferrer">
                       <Button size="sm" variant="outline">
-                        Open Link <ExternalLink className="h-3 w-3" />
+                        Open link <ExternalLink className="h-3 w-3" />
                       </Button>
                     </a>
                   ) : null}
@@ -183,13 +183,13 @@ export function VerificationDetailPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-slate-500">No evidence attached yet.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">No evidence attached yet.</p>
           )}
 
           {req.user_id === user?.id && (
             <div className="space-y-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
-                <FileUp className="h-3.5 w-3.5" /> Add Supporting File
+                <FileUp className="h-3.5 w-3.5" /> Add supporting file
                 <input
                   type="file"
                   accept=".pdf,.png,.jpg,.jpeg"
@@ -208,7 +208,7 @@ export function VerificationDetailPage() {
                   />
                 </div>
                 <Button type="submit" variant="secondary" size="sm">
-                  Add Link
+                  Add link
                 </Button>
               </form>
             </div>
@@ -218,18 +218,18 @@ export function VerificationDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Verification History</CardTitle>
+          <CardTitle>Verification history</CardTitle>
         </CardHeader>
         <CardContent>
           {req.events && req.events.length > 0 ? (
             <ul className="space-y-2.5 text-sm">
               {req.events.map((ev) => (
-                <li key={ev.id} className="border-l-2 border-[#315B85]/40 pl-3">
+                <li key={ev.id} className="border-l-2 border-ink/40 pl-3">
                   <p className="font-medium text-slate-900 dark:text-white">
                     {ev.from_status ? `${ev.from_status} → ` : ''}
                     {ev.to_status}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Actor: {ev.actor_type} · {formatDate(ev.created_at)}
                     {ev.reason ? ` — ${ev.reason}` : ''}
                   </p>
@@ -237,7 +237,7 @@ export function VerificationDetailPage() {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-slate-500">No history events recorded.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">No history events recorded.</p>
           )}
         </CardContent>
       </Card>

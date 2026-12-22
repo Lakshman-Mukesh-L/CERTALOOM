@@ -10,24 +10,21 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   loading?: boolean;
 }
 
+// Ink on paper. Primary is solid black (white in dark mode); everything else steps down
+// in weight so there is one obvious action per view.
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[#172B4D] text-white hover:bg-[#10203B] focus-visible:ring-[#315B85] shadow-sm dark:bg-[#315B85] dark:hover:bg-[#3D6D9E]',
-  secondary:
-    'bg-slate-100 text-slate-900 hover:bg-slate-200 focus-visible:ring-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700',
-  outline:
-    'border border-slate-300 bg-transparent text-slate-800 hover:bg-slate-50 focus-visible:ring-slate-400 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800/70',
-  ghost:
-    'bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:ring-slate-400 dark:text-slate-300 dark:hover:bg-slate-800',
-  danger:
-    'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500 shadow-sm',
+  primary: 'bg-ink text-paper hover:bg-ink/85 active:bg-ink/75',
+  secondary: 'bg-wash text-ink hover:bg-rule/70 active:bg-rule',
+  outline: 'border border-ink/80 bg-transparent text-ink hover:bg-ink hover:text-paper active:bg-ink/85',
+  ghost: 'bg-transparent text-ink/80 hover:bg-wash hover:text-ink active:bg-rule/60',
+  danger: 'bg-[#C42B1C] text-white hover:bg-[#A82417] active:bg-[#8F1F14]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs rounded-md',
-  md: 'h-9.5 px-4 text-sm rounded-lg',
-  lg: 'h-11 px-6 text-sm rounded-lg',
-  icon: 'h-9 w-9 rounded-lg p-0',
+  sm: 'h-9 px-3 text-[13px]',
+  md: 'h-10 px-4 text-sm',
+  lg: 'h-12 px-6 text-[15px]',
+  icon: 'h-10 w-10 p-0',
 };
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -36,8 +33,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || loading}
+        aria-busy={loading || undefined}
         className={cn(
-          'inline-flex items-center justify-center gap-2 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none dark:focus-visible:ring-offset-slate-950',
+          'inline-flex select-none items-center justify-center gap-2 rounded font-medium transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:pointer-events-none disabled:opacity-40',
           variantClasses[variant],
           sizeClasses[size],
           className
@@ -45,14 +43,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {loading && (
-          <svg
-            className="h-4 w-4 animate-spin"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+          <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+            <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z" />
           </svg>
         )}
         {children}

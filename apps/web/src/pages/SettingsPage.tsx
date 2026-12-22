@@ -68,7 +68,7 @@ export function SettingsPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="page-title">
           Settings
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -77,14 +77,14 @@ export function SettingsPage() {
       </div>
 
       {message && (
-        <div className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+        <div className="rounded-lg border border-rule bg-wash px-3 py-2 text-sm text-ink">
           {message}
         </div>
       )}
 
       <Card>
         <CardHeader>
-          <CardTitle>Appearance & Privacy</CardTitle>
+          <CardTitle>Appearance & privacy</CardTitle>
           <CardDescription>Stored securely per user account.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -93,7 +93,7 @@ export function SettingsPage() {
             value={theme}
             onChange={(e) => setTheme(e.target.value as ThemeOption)}
           >
-            <option value="system">System default</option>
+            <option value="system">Match system</option>
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </Select>
@@ -121,7 +121,7 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={notificationsEnabled}
                 onChange={(e) => setNotificationsEnabled(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded-sm accent-black dark:accent-white"
               />
               Enable account notifications
             </label>
@@ -130,7 +130,7 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={expiryReminders}
                 onChange={(e) => setExpiryReminders(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded-sm accent-black dark:accent-white"
               />
               Show expiring certificate reminders
             </label>
@@ -146,7 +146,7 @@ export function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Data Export</CardTitle>
+          <CardTitle>Data export</CardTitle>
           <CardDescription>Download a JSON backup of your certificate metadata.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center justify-between gap-3">
@@ -162,11 +162,11 @@ export function SettingsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Account Session</CardTitle>
+          <CardTitle>Account session</CardTitle>
           <CardDescription>Signed in as {user?.email}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Button variant="danger" onClick={() => signOut()}>
+          <Button variant="outline" onClick={() => signOut()}>
             Sign out
           </Button>
         </CardContent>

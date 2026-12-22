@@ -102,8 +102,8 @@ export function ExplorePage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Explore Certifications
+          <h1 className="page-title">
+            Explore certifications
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Search published programmes with verified pricing classifications and official sources.
@@ -121,18 +121,18 @@ export function ExplorePage() {
           )}
           <Link to="/submit">
             <Button variant="outline" size="sm">
-              Suggest Certification
+              Suggest certification
             </Button>
           </Link>
         </div>
       </div>
 
       {notice && (
-        <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-paper px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           <span>{notice}</span>
           <button
             onClick={() => setNotice(null)}
-            className="text-xs font-medium text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+            className="text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
           >
             Dismiss
           </button>
@@ -143,7 +143,7 @@ export function ExplorePage() {
       <Card>
         <CardContent className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative sm:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500 dark:text-slate-400" />
             <input
               type="search"
               value={search}
@@ -152,17 +152,18 @@ export function ExplorePage() {
                 setPage(1);
               }}
               placeholder="Search title, description, or keywords..."
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 w-full rounded-lg border border-slate-300 bg-paper pl-9 pr-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
           </div>
 
           <select
+            aria-label="Category"
             value={categoryId}
             onChange={(e) => {
               setCategoryId(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All categories</option>
             {categories.map((c) => (
@@ -173,12 +174,13 @@ export function ExplorePage() {
           </select>
 
           <select
+            aria-label="Issuer"
             value={organizationId}
             onChange={(e) => {
               setOrganizationId(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All organizations</option>
             {organizations.map((o) => (
@@ -189,12 +191,13 @@ export function ExplorePage() {
           </select>
 
           <select
+            aria-label="Difficulty"
             value={difficulty}
             onChange={(e) => {
               setDifficulty(e.target.value as DifficultyLevel | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All difficulties</option>
             {DIFFICULTY_LEVELS.map((d) => (
@@ -205,12 +208,13 @@ export function ExplorePage() {
           </select>
 
           <select
+            aria-label="Credential type"
             value={credentialType}
             onChange={(e) => {
               setCredentialType(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All credential types</option>
             {CREDENTIAL_TYPES.map((t) => (
@@ -221,13 +225,14 @@ export function ExplorePage() {
           </select>
 
           <select
+            aria-label="Pricing"
             value={pricingClassification}
             onChange={(e) => {
               setPricingClassification(e.target.value as PricingClassification | '');
               setFreeOnly(false);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="h-9 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
           >
             <option value="">All pricing types</option>
             {PRICING_CLASSIFICATIONS.map((p) => (
@@ -239,12 +244,13 @@ export function ExplorePage() {
 
           <div className="flex items-center gap-3">
             <select
+              aria-label="Exam required"
               value={examRequired}
               onChange={(e) => {
                 setExamRequired(e.target.value as 'all' | 'yes' | 'no');
                 setPage(1);
               }}
-              className="h-9 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="h-9 flex-1 rounded-lg border border-slate-300 bg-paper px-2.5 text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             >
               <option value="all">Exam: Any</option>
               <option value="yes">Exam required</option>
@@ -274,15 +280,15 @@ export function ExplorePage() {
       {isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="h-52 animate-pulse rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" />
+            <div key={n} className="h-52 animate-pulse rounded-xl border border-slate-200 bg-paper dark:border-slate-800 dark:bg-slate-900" />
           ))}
         </div>
       ) : !data || data.items.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
               No published certifications match your filters
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Official programmes are added only once reviewed and sourced. Suggest a certification to queue it for moderation.
             </p>
@@ -314,9 +320,9 @@ export function ExplorePage() {
                     </div>
 
                     <Link to={`/explore/${cert.slug}`} className="mt-3 block">
-                      <h3 className="line-clamp-2 text-base font-semibold text-slate-900 hover:text-[#315B85] dark:text-white dark:hover:text-[#8FAFD0]">
+                      <h2 className="line-clamp-2 text-base font-semibold text-slate-900 hover:underline hover:underline-offset-4 dark:text-white">
                         {cert.title}
-                      </h3>
+                      </h2>
                     </Link>
 
                     <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -344,7 +350,7 @@ export function ExplorePage() {
                       </div>
                     </dl>
 
-                    <p className="mt-3 text-[11px] text-slate-400">
+                    <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
                       {VERIFICATION_STATE_LABELS[cert.verification_state]}
                       {cert.last_verified_at ? ` · Reviewed ${formatDate(cert.last_verified_at)}` : ''}
                     </p>
@@ -353,18 +359,19 @@ export function ExplorePage() {
                   <div className="flex items-center justify-between border-t border-slate-100 px-4 py-2.5 dark:border-slate-800">
                     <Link
                       to={`/explore/${cert.slug}`}
-                      className="text-xs font-medium text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+                      className="text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                     >
                       View details
                     </Link>
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => toggleCompare(cert.id)}
-                        title="Toggle compare"
-                        className={`rounded px-2 py-1 text-xs font-medium ${
+                        title="Add to comparison"
+                        aria-pressed={isSelected}
+                        className={`h-9 rounded px-3 text-xs font-medium ${
                           isSelected
-                            ? 'bg-[#172B4D] text-white dark:bg-[#315B85]'
-                            : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
+                            ? 'bg-ink text-paper'
+                            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
                         {isSelected ? 'Selected' : 'Compare'}
@@ -372,7 +379,8 @@ export function ExplorePage() {
                       <button
                         onClick={() => handleSave(cert.id)}
                         title="Save certification"
-                        className="rounded p-1.5 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                        aria-label="Save certification"
+                        className="flex h-9 w-9 items-center justify-center rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 dark:text-slate-400"
                       >
                         <Bookmark className="h-3.5 w-3.5" />
                       </button>

@@ -42,7 +42,7 @@ export function ReviewerPage() {
     enabled: isReviewer,
   });
 
-  if (rolesLoading) return <div className="py-12 text-center text-sm text-slate-500">Checking permissions...</div>;
+  if (rolesLoading) return <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Checking permissions...</div>;
 
   if (!isReviewer) {
     return (
@@ -50,9 +50,9 @@ export function ReviewerPage() {
         <CardContent className="flex flex-col items-center py-16 text-center">
           <ShieldAlert className="h-10 w-10 text-amber-500" />
           <h2 className="mt-3 text-lg font-semibold text-slate-900 dark:text-white">
-            Reviewer Authorization Required
+            Reviewer authorization required
           </h2>
-          <p className="mt-1 max-w-md text-sm text-slate-500">
+          <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
             Access to the verification review workspace is restricted to moderators and administrators via PostgreSQL RLS.
           </p>
         </CardContent>
@@ -84,8 +84,8 @@ export function ReviewerPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Reviewer Workspace
+        <h1 className="page-title">
+          Review queue
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Inspect evidence, document reasons, and record auditable verification decisions.
@@ -93,7 +93,7 @@ export function ReviewerPage() {
       </div>
 
       {notice && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900">
           {notice}
         </div>
       )}
@@ -105,14 +105,14 @@ export function ReviewerPage() {
           </CardHeader>
           <CardContent>
             {requests.length === 0 ? (
-              <p className="text-sm text-slate-500">No submissions in queue.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">No submissions in queue.</p>
             ) : (
               <div className="divide-y divide-slate-200 dark:divide-slate-800">
                 {requests.map((r) => (
                   <div key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
                     <div>
                       <p className="font-medium text-slate-900 dark:text-white">{r.credential_title}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {r.issuer_name} · {formatDate(r.submitted_at)}
                       </p>
                     </div>
@@ -122,7 +122,7 @@ export function ReviewerPage() {
                       </Badge>
                       <Link
                         to={`/verification/${r.id}`}
-                        className="text-xs text-[#315B85] hover:underline"
+                        className="text-xs text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                       >
                         Evidence
                       </Link>
@@ -139,7 +139,7 @@ export function ReviewerPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Record Decision</CardTitle>
+            <CardTitle>Record decision</CardTitle>
             <CardDescription>
               {selected ? `Reviewing: ${selected.credential_title}` : 'Select a submission from the queue.'}
             </CardDescription>
@@ -174,11 +174,11 @@ export function ReviewerPage() {
                   <Button type="button" variant="outline" onClick={() => setSelected(null)}>
                     Cancel
                   </Button>
-                  <Button type="submit">Submit Decision</Button>
+                  <Button type="submit">Submit decision</Button>
                 </div>
               </form>
             ) : (
-              <p className="text-sm text-slate-500">Pick a request on the left to begin review.</p>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Pick a request on the left to begin review.</p>
             )}
           </CardContent>
         </Card>

@@ -147,5 +147,7 @@ export interface DashboardStats {
   categoriesCount: number;
   byCategory: Array<{ category: string; count: number }>;
   recentCertificates: Certificate[];
+  /** Certificates expiring within 60 days, soonest first. */
+  expiringSoon: Certificate[];
   recentActivity: AuditLog[];
 }

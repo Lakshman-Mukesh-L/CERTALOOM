@@ -22,7 +22,6 @@ export default defineConfig({
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'query-vendor': ['@tanstack/react-query'],
           'supabase-vendor': ['@supabase/supabase-js'],
-          'charts-vendor': ['recharts'],
           'icons-vendor': ['lucide-react'],
         },
       },

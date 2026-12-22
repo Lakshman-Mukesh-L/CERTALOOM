@@ -34,12 +34,12 @@ export function ComparePage() {
         <div>
           <Link
             to="/explore"
-            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-900 dark:hover:text-white dark:text-slate-400"
           >
-            <ArrowLeft className="h-4 w-4" /> Back to Explore
+            <ArrowLeft className="h-4 w-4" /> Back to certifications
           </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Compare Certifications
+          <h1 className="page-title mt-1">
+            Compare certifications
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Unknown fees and fields are shown as &ldquo;Unknown&rdquo; — never assumed free.
@@ -48,7 +48,7 @@ export function ComparePage() {
       </div>
 
       {isLoading ? (
-        <div className="py-12 text-center text-sm text-slate-500">Loading comparison...</div>
+        <div className="py-12 text-center text-sm text-slate-500 dark:text-slate-400">Loading comparison...</div>
       ) : items.length === 0 ? (
         <Card>
           <CardContent className="py-16 text-center space-y-3">
@@ -56,7 +56,7 @@ export function ComparePage() {
               Select up to 4 certifications from Explore to compare them side by side.
             </p>
             <Link to="/explore">
-              <Button variant="outline">Browse Explore</Button>
+              <Button variant="outline">Browse certifications</Button>
             </Link>
           </CardContent>
         </Card>
@@ -65,19 +65,19 @@ export function ComparePage() {
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 dark:border-slate-800">
-                <th className="w-44 px-4 py-3 text-xs font-semibold uppercase text-slate-500">Field</th>
+                <th className="w-44 px-4 py-3 text-sm font-medium text-muted">Field</th>
                 {items.map((cert) => (
                   <th key={cert.id} className="px-4 py-3 align-top">
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         to={`/explore/${cert.slug}`}
-                        className="font-semibold text-slate-900 hover:text-[#315B85] dark:text-white"
+                        className="font-semibold text-slate-900 hover:underline hover:underline-offset-4 dark:text-white"
                       >
                         {cert.title}
                       </Link>
                       <button
                         onClick={() => remove(cert.id)}
-                        className="rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-rose-600"
+                        className="rounded p-0.5 text-slate-500 hover:bg-slate-100 hover:text-rose-600 dark:text-slate-400"
                         title="Remove from comparison"
                       >
                         <X className="h-4 w-4" />
@@ -121,7 +121,7 @@ export function ComparePage() {
                 values={items.map((c) => (c.skills.length > 0 ? c.skills.join(', ') : 'Unknown'))}
               />
               <tr>
-                <td className="px-4 py-3 text-xs font-medium text-slate-500">Official link</td>
+                <td className="px-4 py-3 text-xs font-medium text-slate-500 dark:text-slate-400">Official link</td>
                 {items.map((c) => (
                   <td key={c.id} className="px-4 py-3">
                     {c.official_url ? (
@@ -129,12 +129,12 @@ export function ComparePage() {
                         href={c.official_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-[#315B85] hover:underline dark:text-[#8FAFD0]"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
                       >
                         Open <ExternalLink className="h-3 w-3" />
                       </a>
                     ) : (
-                      <span className="text-xs text-slate-400">Unknown</span>
+                      <span className="text-xs text-slate-500 dark:text-slate-400">Unknown</span>
                     )}
                   </td>
                 ))}
@@ -150,7 +150,7 @@ export function ComparePage() {
 function CompareRow({ label, values }: { label: string; values: string[] }) {
   return (
     <tr>
-      <td className="px-4 py-3 text-xs font-medium text-slate-500">{label}</td>
+      <td className="px-4 py-3 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</td>
       {values.map((val, idx) => (
         <td key={idx} className="px-4 py-3 text-slate-800 dark:text-slate-200">
           {val}

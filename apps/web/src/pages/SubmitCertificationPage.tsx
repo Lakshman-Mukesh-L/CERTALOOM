@@ -45,8 +45,8 @@ export function SubmitCertificationPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          Suggest a Certification
+        <h1 className="page-title">
+          Suggest a certification
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Submit an official certification URL. Listings are published only after review and pricing verification.
@@ -54,14 +54,14 @@ export function SubmitCertificationPage() {
       </div>
 
       {statusMsg && (
-        <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+        <div className="rounded-lg border border-slate-200 bg-paper px-4 py-2 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
           {statusMsg}
         </div>
       )}
 
       <Card>
         <CardHeader>
-          <CardTitle>Submission Form</CardTitle>
+          <CardTitle>Submission form</CardTitle>
           <CardDescription>Provide official documentation links only.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -93,7 +93,7 @@ export function SubmitCertificationPage() {
             />
             <div className="flex justify-end">
               <Button type="submit" loading={isSubmitting}>
-                Submit for Review
+                Submit for review
               </Button>
             </div>
           </form>
@@ -103,7 +103,7 @@ export function SubmitCertificationPage() {
       {mySubmissions.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Your Submissions</CardTitle>
+            <CardTitle>Your submissions</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -111,7 +111,7 @@ export function SubmitCertificationPage() {
                 <li key={sub.id} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <div>
                     <p className="font-medium text-slate-900 dark:text-white">{sub.certification_title}</p>
-                    <p className="text-xs text-slate-500">{sub.organization_name}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{sub.organization_name}</p>
                   </div>
                   <Badge
                     variant={

@@ -1,6 +1,10 @@
 import React from 'react';
 import { cn } from '../utils.js';
 
+// Shared field look: hairline box, ink focus ring, same height as md buttons.
+const FIELD =
+  'flex h-10 w-full rounded border border-ink/20 bg-paper px-3 py-2 text-sm text-ink placeholder:text-muted/70 transition-colors hover:border-ink/40 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15 disabled:cursor-not-allowed disabled:opacity-50';
+
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
@@ -9,13 +13,14 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, label, error, hint, id, ...props }, ref) => {
-    const inputId = id ?? props.name;
+    const autoId = React.useId();
+    const inputId = id ?? props.name ?? autoId;
     return (
       <div className="space-y-1.5">
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-[13px] font-medium text-ink"
           >
             {label}
           </label>
@@ -23,17 +28,19 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         <input
           id={inputId}
           ref={ref}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error || hint ? `${inputId}-msg` : undefined}
           className={cn(
-            'flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#315B85] focus:outline-none focus:ring-2 focus:ring-[#6C91B5]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500',
-            error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
+            FIELD,
+            error && 'border-[#C42B1C] focus:border-[#C42B1C] focus:ring-[#C42B1C]/20',
             className
           )}
           {...props}
         />
         {error ? (
-          <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>
+          <p id={`${inputId}-msg`} role="alert" className="text-xs font-medium text-[#C42B1C] dark:text-[#FF7A6B]">{error}</p>
         ) : hint ? (
-          <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+          <p id={`${inputId}-msg`} className="text-xs text-muted">{hint}</p>
         ) : null}
       </div>
     );
@@ -48,13 +55,14 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, label, error, id, ...props }, ref) => {
-    const inputId = id ?? props.name;
+    const autoId = React.useId();
+    const inputId = id ?? props.name ?? autoId;
     return (
       <div className="space-y-1.5">
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-[13px] font-medium text-ink"
           >
             {label}
           </label>
@@ -63,13 +71,13 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={inputId}
           ref={ref}
           className={cn(
-            'flex min-h-[88px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#315B85] focus:outline-none focus:ring-2 focus:ring-[#6C91B5]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500',
-            error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
+            FIELD, 'min-h-[96px] h-auto leading-relaxed',
+            error && 'border-[#C42B1C] focus:border-[#C42B1C] focus:ring-[#C42B1C]/20',
             className
           )}
           {...props}
         />
-        {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+        {error && <p className="text-xs font-medium text-[#C42B1C] dark:text-[#FF7A6B]">{error}</p>}
       </div>
     );
   }
@@ -83,13 +91,14 @@ export interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElemen
 
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
   ({ className, label, error, id, children, ...props }, ref) => {
-    const inputId = id ?? props.name;
+    const autoId = React.useId();
+    const inputId = id ?? props.name ?? autoId;
     return (
       <div className="space-y-1.5">
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-[13px] font-medium text-ink"
           >
             {label}
           </label>
@@ -98,15 +107,15 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           id={inputId}
           ref={ref}
           className={cn(
-            'flex h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-[#315B85] focus:outline-none focus:ring-2 focus:ring-[#6C91B5]/25 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100',
-            error && 'border-rose-500 focus:border-rose-500 focus:ring-rose-500/20',
+            FIELD, 'pr-8',
+            error && 'border-[#C42B1C] focus:border-[#C42B1C] focus:ring-[#C42B1C]/20',
             className
           )}
           {...props}
         >
           {children}
         </select>
-        {error && <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>}
+        {error && <p className="text-xs font-medium text-[#C42B1C] dark:text-[#FF7A6B]">{error}</p>}
       </div>
     );
   }

@@ -57,7 +57,7 @@ export function ProfilePage() {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h1 className="page-title">
           Profile
         </h1>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -67,13 +67,13 @@ export function ProfilePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
+          <CardTitle>Personal information</CardTitle>
           <CardDescription>Signed in as {user?.email}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             {status && (
-              <div className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm text-indigo-700 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+              <div className="rounded-lg border border-rule bg-wash px-3 py-2 text-sm text-ink">
                 {status}
               </div>
             )}

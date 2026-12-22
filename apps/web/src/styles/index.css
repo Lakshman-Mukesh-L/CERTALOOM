@@ -2,28 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens: see DESIGN.md. Space-separated RGB so Tailwind can apply opacity. */
 :root {
-  --brand-primary: #172B4D;
-  --brand-primary-hover: #10203B;
-  --brand-secondary: #315B85;
-  --brand-accent: #6C91B5;
-  --brand-surface: #F7F9FC;
-  --brand-surface-elevated: #FFFFFF;
-  --brand-border: #D9E2EC;
-  --brand-text: #172033;
-  --brand-text-muted: #526079;
+  --paper: 255 255 255;
+  --ink: 0 0 0;
+  --wash: 247 247 247;
+  --rule: 226 226 226;
+  --muted: 82 82 82;
+  --seal: 14 122 75;
+  color-scheme: light;
 }
 
 .dark {
-  --brand-primary: #6C91B5;
-  --brand-primary-hover: #89A9C9;
-  --brand-secondary: #4B79A6;
-  --brand-accent: #8FAFD0;
-  --brand-surface: #0B1220;
-  --brand-surface-elevated: #111A2E;
-  --brand-border: #23304A;
-  --brand-text: #E5ECF6;
-  --brand-text-muted: #93A3BD;
+  --paper: 0 0 0;
+  --ink: 255 255 255;
+  --wash: 20 20 20;
+  --rule: 38 38 38;
+  --muted: 163 163 163;
+  --seal: 61 214 140;
+  color-scheme: dark;
+}
+
+/* The sidebar stays black in both themes: it is the fixed mount around the workspace. */
+.surface-black {
+  --paper: 255 255 255;
+  --ink: 0 0 0;
+  --wash: 247 247 247;
+  --rule: 226 226 226;
+  --muted: 82 82 82;
 }
 
 @layer base {
@@ -31,7 +37,61 @@
   body,
   #root {
     min-height: 100%;
-    background-color: var(--brand-surface);
-    color: var(--brand-text);
+    background-color: rgb(var(--paper));
+    color: rgb(var(--ink));
+  }
+
+  body {
+    font-feature-settings: 'tnum' 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgb(var(--ink));
+    color: rgb(var(--paper));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 2px;
+  }
+
+  h1 {
+    text-wrap: balance;
+  }
+
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page titles across the app: the certificate face. */
+  .page-title {
+    @apply font-serif text-3xl font-normal leading-tight tracking-display text-ink sm:text-[2.125rem];
+  }
+
+  /* Numbers that line up in columns. */
+  .figures {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The motif: a certificate's double hairline frame, for the one featured record. */
+  .frame-double {
+    border: 1px solid rgb(var(--ink));
+    outline: 1px solid rgb(var(--ink));
+    outline-offset: 4px;
   }
 }

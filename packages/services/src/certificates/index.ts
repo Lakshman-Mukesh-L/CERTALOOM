@@ -272,6 +272,10 @@ export async function getDashboardStats(client: SupabaseClient): Promise<Dashboa
     categoriesCount: categoryCounts.size,
     byCategory,
     recentCertificates: certificates.slice(0, 5),
+    expiringSoon: certificates
+      .filter((cert) => isExpiringWithinDays(cert.expiry_date, 60))
+      .sort((a, b) => String(a.expiry_date).localeCompare(String(b.expiry_date)))
+      .slice(0, 5),
     recentActivity,
   };
 }
