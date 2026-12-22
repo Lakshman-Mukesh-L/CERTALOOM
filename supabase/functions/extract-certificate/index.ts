@@ -1,4 +1,4 @@
-// CERTIFY Phase 01 — Supabase Edge Function: extract-certificate
+// CERTALOOM Phase 01 — Supabase Edge Function: extract-certificate
 // Provider-independent AI extraction boundary.
 // Provider API keys live ONLY in Supabase Edge Function secrets — never in frontend code.
 

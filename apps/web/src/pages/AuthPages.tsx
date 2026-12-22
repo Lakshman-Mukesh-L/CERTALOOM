@@ -10,9 +10,9 @@ import {
   type ResetPasswordInput,
   type SignInInput,
   type SignUpInput,
-} from '@certify/shared';
-import { resetPassword, signIn, signUp } from '@certify/services';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from '@certify/ui';
+} from '@certaloom/shared';
+import { resetPassword, signIn, signUp } from '@certaloom/services';
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 
 export function LoginPage() {
@@ -70,7 +70,7 @@ export function LoginPage() {
         </Button>
       </form>
       <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
-        New to CERTIFY?{' '}
+        New to CERTALOOM?{' '}
         <Link to="/register" className="font-medium text-indigo-600 hover:underline dark:text-indigo-400">
           Create an account
         </Link>
@@ -246,12 +246,17 @@ function AuthShell({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12 dark:bg-slate-950">
       <Link to="/" className="mb-8 flex items-center gap-2.5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#172B4D] text-white shadow-sm dark:bg-[#315B85]">
           <Award className="h-5 w-5" />
         </div>
-        <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-          CERTIFY
-        </span>
+        <div className="flex flex-col leading-none">
+          <span className="text-lg font-bold tracking-[0.06em] text-[#172033] dark:text-white">
+            CERTALOOM
+          </span>
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            Credentials. Connected.
+          </span>
+        </div>
       </Link>
 
       <Card className="w-full max-w-md">

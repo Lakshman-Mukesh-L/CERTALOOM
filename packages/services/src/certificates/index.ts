@@ -10,7 +10,7 @@ import {
   type CertificateInput,
   type CertificateUpdateInput,
   type DashboardStats,
-} from '@certify/shared';
+} from '@certaloom/shared';
 import { normalizeError } from '../client.js';
 import { deleteCertificateFile } from '../storage/index.js';
 
@@ -39,7 +39,7 @@ export async function logAuditEvent(
 
   if (error) {
     // Non-fatal: audit log write failure shouldn't crash primary operation
-    console.warn('[CERTIFY] Failed to record audit event:', error.message);
+    console.warn('[CERTALOOM] Failed to record audit event:', error.message);
   }
 }
 
@@ -219,7 +219,7 @@ export async function deleteCertificate(
       await deleteCertificateFile(client, certificate.file_path, 2);
     } catch (storageError) {
       storageCleanedUp = false;
-      console.warn('[CERTIFY] Storage cleanup deferred:', storageError);
+      console.warn('[CERTALOOM] Storage cleanup deferred:', storageError);
     }
   }
 

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
-import type { CertificateVisibility, ThemeOption } from '@certify/shared';
-import { getCertificates, getUserPreferences, upsertUserPreferences } from '@certify/services';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select } from '@certify/ui';
+import type { CertificateVisibility, ThemeOption } from '@certaloom/shared';
+import { getCertificates, getUserPreferences, upsertUserPreferences } from '@certaloom/services';
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Select } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
@@ -60,7 +60,7 @@ export function SettingsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `certify-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `certaloom-export-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -9,9 +9,9 @@ import {
   FileText,
   Trash2,
 } from 'lucide-react';
-import { CREDENTIAL_TYPE_LABELS, formatBytes, formatDate } from '@certify/shared';
-import { deleteCertificate, getCertificateById, getSignedFileUrl } from '@certify/services';
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@certify/ui';
+import { CREDENTIAL_TYPE_LABELS, formatBytes, formatDate } from '@certaloom/shared';
+import { deleteCertificate, getCertificateById, getSignedFileUrl } from '@certaloom/services';
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { CertificateFormModal } from '../components/CertificateFormModal';

@@ -4,3 +4,6 @@ export * from './profiles/index.js';
 export * from './certificates/index.js';
 export * from './storage/index.js';
 export * from './ai/index.js';
+export * from './discovery/index.js';
+export * from './learning/index.js';
+export * from './recommendations/index.js';

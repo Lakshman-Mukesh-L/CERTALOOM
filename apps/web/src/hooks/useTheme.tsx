@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import type { ThemeOption } from '@certify/shared';
+import type { ThemeOption } from '@certaloom/shared';
 
 interface ThemeContextValue {
   theme: ThemeOption;
@@ -7,7 +7,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
-const STORAGE_KEY = 'certify-theme';
+const STORAGE_KEY = 'certaloom-theme';
 
 function applyTheme(theme: ThemeOption) {
   const root = document.documentElement;

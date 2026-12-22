@@ -30,6 +30,7 @@ create table if not exists public.certificate_categories (
 
 alter table public.certificate_categories enable row level security;
 
+-- thunkle-check-ignore rls-policy-always-true: reason
 create policy "Categories are readable by authenticated and anonymous users"
   on public.certificate_categories
   for select

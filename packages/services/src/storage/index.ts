@@ -9,7 +9,7 @@ import {
   validateFileMetadata,
   validateFileSignature,
   type CertificateFileType,
-} from '@certify/shared';
+} from '@certaloom/shared';
 import { normalizeError } from '../client.js';
 
 export interface UploadedFileInfo {

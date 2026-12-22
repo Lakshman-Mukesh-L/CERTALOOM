@@ -6,7 +6,7 @@ import {
   type ProfileUpdateInput,
   type UserPreferences,
   type UserPreferencesInput,
-} from '@certify/shared';
+} from '@certaloom/shared';
 import { normalizeError } from '../client.js';
 
 export async function getProfile(client: SupabaseClient, userId: string): Promise<Profile | null> {

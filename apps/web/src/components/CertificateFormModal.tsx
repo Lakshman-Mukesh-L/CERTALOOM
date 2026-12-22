@@ -10,9 +10,9 @@ import {
   validateFileMetadata,
   type Certificate,
   type CertificateInput,
-} from '@certify/shared';
-import { createCertificate, extractMetadata, updateCertificate, uploadCertificate } from '@certify/services';
-import { Button, Input, Select, Textarea } from '@certify/ui';
+} from '@certaloom/shared';
+import { createCertificate, extractMetadata, updateCertificate, uploadCertificate } from '@certaloom/services';
+import { Button, Input, Select, Textarea } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 

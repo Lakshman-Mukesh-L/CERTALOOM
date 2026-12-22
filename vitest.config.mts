@@ -13,8 +13,8 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@certify/shared': path.resolve(__dirname, 'packages/shared/src'),
-      '@certify/services': path.resolve(__dirname, 'packages/services/src'),
+      '@certaloom/shared': path.resolve(__dirname, 'packages/shared/src'),
+      '@certaloom/services': path.resolve(__dirname, 'packages/services/src'),
     },
   },
 });

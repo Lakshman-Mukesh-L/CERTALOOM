@@ -1,4 +1,6 @@
-# CERTIFY (CERTALOOM) — Phase 01
+# CERTALOOM — Credentials. Connected.
+
+> **Rebranding note:** Previously developed during Phase 01 under the working name **CERTIFY**. All product branding and internal workspace packages (`@certify/*`) have been migrated to **CERTALOOM** (`@certaloom/*`). Database schemas, storage buckets, and Supabase project configuration remain unchanged.
 
 A secure, modular certificate vault and credential management platform built with React, TypeScript, Tailwind CSS, Supabase (PostgreSQL + Auth + Storage + RLS + Edge Functions), and a Tauri 2 desktop shell.
 

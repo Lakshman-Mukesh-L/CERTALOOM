@@ -1,5 +1,7 @@
 # Security
 
+> **Migration note:** During the CERTIFY → CERTALOOM rebrand, all RLS policies, storage bucket rules, file signature validation, and secret boundaries were preserved without modification.
+
 ## Data & Storage Isolation
 
 - Row Level Security (RLS) is enabled on every table.

@@ -4,7 +4,7 @@ import {
   deleteCertificate,
   deleteCertificateFile,
   logAuditEvent,
-} from '@certify/services';
+} from '@certaloom/services';
 
 describe('Service layer safety and retry behavior', () => {
   it('strips sensitive keys before writing audit logs', async () => {

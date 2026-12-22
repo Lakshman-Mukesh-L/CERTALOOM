@@ -20,9 +20,9 @@ import {
   type Certificate,
   type CredentialType,
   type VerificationStatus,
-} from '@certify/shared';
-import { deleteCertificate, getCertificates, getSignedFileUrl } from '@certify/services';
-import { Badge, Button, Card, CardContent } from '@certify/ui';
+} from '@certaloom/shared';
+import { deleteCertificate, getCertificates, getSignedFileUrl } from '@certaloom/services';
+import { Badge, Button, Card, CardContent } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { CertificateFormModal } from '../components/CertificateFormModal';

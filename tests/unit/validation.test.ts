@@ -6,8 +6,8 @@ import {
   signUpSchema,
   validateFileMetadata,
   validateFileSignature,
-} from '@certify/shared';
-import { parseCertificateTextLocally } from '@certify/services';
+} from '@certaloom/shared';
+import { parseCertificateTextLocally } from '@certaloom/services';
 
 describe('Schema validation', () => {
   it('accepts valid signup input', () => {

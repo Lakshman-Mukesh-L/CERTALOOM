@@ -1,18 +1,18 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "CERTIFY",
+  "productName": "CERTALOOM",
   "version": "1.0.0",
-  "identifier": "com.certify.vault",
+  "identifier": "com.certaloom.vault",
   "build": {
-    "beforeDevCommand": "npm --workspace @certify/web run dev",
+    "beforeDevCommand": "npm --workspace @certaloom/web run dev",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "npm --workspace @certify/web run build",
+    "beforeBuildCommand": "npm --workspace @certaloom/web run build",
     "frontendDist": "../../web/dist"
   },
   "app": {
     "windows": [
       {
-        "title": "CERTIFY — Certificate Vault",
+        "title": "CERTALOOM — Credentials. Connected.",
         "width": 1280,
         "height": 820,
         "minWidth": 900,

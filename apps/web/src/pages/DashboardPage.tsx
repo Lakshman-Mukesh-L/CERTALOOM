@@ -19,9 +19,9 @@ import {
   Plus,
   Upload,
 } from 'lucide-react';
-import { formatDate } from '@certify/shared';
-import { getDashboardStats } from '@certify/services';
-import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@certify/ui';
+import { formatDate } from '@certaloom/shared';
+import { getDashboardStats } from '@certaloom/services';
+import { Badge, Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 import { CertificateFormModal } from '../components/CertificateFormModal';
@@ -124,7 +124,7 @@ export function DashboardPage() {
                         fontSize: '12px',
                       }}
                     />
-                    <Bar dataKey="count" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" fill="#315B85" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -237,7 +237,7 @@ function StatCard({
   accent: 'indigo' | 'emerald' | 'amber' | 'sky';
 }) {
   const accentMap = {
-    indigo: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+    indigo: 'bg-[#EBF1F8] text-[#172B4D] dark:bg-[#315B85]/20 dark:text-[#C7DAED]',
     emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
     amber: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
     sky: 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',

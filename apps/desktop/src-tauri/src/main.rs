@@ -3,5 +3,5 @@
 fn main() {
     tauri::Builder::default()
         .run(tauri::generate_context!())
-        .expect("error while running CERTIFY desktop application");
+        .expect("error while running CERTALOOM desktop application");
 }

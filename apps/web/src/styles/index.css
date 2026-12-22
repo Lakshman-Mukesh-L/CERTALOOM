@@ -2,10 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand-primary: #172B4D;
+  --brand-primary-hover: #10203B;
+  --brand-secondary: #315B85;
+  --brand-accent: #6C91B5;
+  --brand-surface: #F7F9FC;
+  --brand-surface-elevated: #FFFFFF;
+  --brand-border: #D9E2EC;
+  --brand-text: #172033;
+  --brand-text-muted: #526079;
+}
+
+.dark {
+  --brand-primary: #6C91B5;
+  --brand-primary-hover: #89A9C9;
+  --brand-secondary: #4B79A6;
+  --brand-accent: #8FAFD0;
+  --brand-surface: #0B1220;
+  --brand-surface-elevated: #111A2E;
+  --brand-border: #23304A;
+  --brand-text: #E5ECF6;
+  --brand-text-muted: #93A3BD;
+}
+
 @layer base {
   html,
   body,
   #root {
     min-height: 100%;
+    background-color: var(--brand-surface);
+    color: var(--brand-text);
   }
 }

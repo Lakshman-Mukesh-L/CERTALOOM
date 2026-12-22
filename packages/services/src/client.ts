@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
-import { AppError } from '@certify/shared';
+import { AppError } from '@certaloom/shared';
 
 export interface SupabaseConfig {
   url: string;
@@ -8,7 +8,7 @@ export interface SupabaseConfig {
 
 let cachedClient: SupabaseClient | null = null;
 
-export function createCertifyClient(config: SupabaseConfig): SupabaseClient {
+export function createCertaloomClient(config: SupabaseConfig): SupabaseClient {
   if (!config.url || !config.anonKey) {
     throw new AppError(
       'Supabase URL and publishable/anon key are required.',
@@ -27,7 +27,7 @@ export function createCertifyClient(config: SupabaseConfig): SupabaseClient {
 }
 
 export function initSupabaseClient(config: SupabaseConfig): SupabaseClient {
-  cachedClient = createCertifyClient(config);
+  cachedClient = createCertaloomClient(config);
   return cachedClient;
 }
 

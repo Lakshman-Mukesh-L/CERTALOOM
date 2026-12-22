@@ -9,6 +9,14 @@ import { ForgotPasswordPage, LoginPage, RegisterPage } from './pages/AuthPages';
 import { DashboardPage } from './pages/DashboardPage';
 import { VaultPage } from './pages/VaultPage';
 import { CertificateDetailPage } from './pages/CertificateDetailPage';
+import { ExplorePage } from './pages/ExplorePage';
+import { CertificationProgrammeDetailPage } from './pages/CertificationProgrammeDetailPage';
+import { OrganizationDetailPage, OrganizationsPage } from './pages/OrganizationsPage';
+import { ComparePage } from './pages/ComparePage';
+import { LearningPage } from './pages/LearningPage';
+import { AIAssistantPage } from './pages/AIAssistantPage';
+import { SubmitCertificationPage } from './pages/SubmitCertificationPage';
+import { AdminPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
 
@@ -38,6 +46,15 @@ export default function App() {
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/vault" element={<VaultPage />} />
                   <Route path="/vault/:id" element={<CertificateDetailPage />} />
+                  <Route path="/explore" element={<ExplorePage />} />
+                  <Route path="/explore/:slug" element={<CertificationProgrammeDetailPage />} />
+                  <Route path="/organizations" element={<OrganizationsPage />} />
+                  <Route path="/organizations/:slug" element={<OrganizationDetailPage />} />
+                  <Route path="/compare" element={<ComparePage />} />
+                  <Route path="/learning" element={<LearningPage />} />
+                  <Route path="/assistant" element={<AIAssistantPage />} />
+                  <Route path="/submit" element={<SubmitCertificationPage />} />
+                  <Route path="/admin" element={<AdminPage />} />
                   <Route path="/profile" element={<ProfilePage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                 </Route>

@@ -6,7 +6,7 @@ import {
   type ResetPasswordInput,
   type SignInInput,
   type SignUpInput,
-} from '@certify/shared';
+} from '@certaloom/shared';
 import { normalizeError } from '../client.js';
 
 export interface AuthResponse {

@@ -1,11 +1,11 @@
 [package]
-name = "certify-desktop"
+name = "certaloom-desktop"
 version = "1.0.0"
-description = "CERTIFY Phase 01 Desktop Shell"
+description = "CERTALOOM Desktop Shell"
 edition = "2021"
 
 [lib]
-name = "certify_desktop_lib"
+name = "certaloom_desktop_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

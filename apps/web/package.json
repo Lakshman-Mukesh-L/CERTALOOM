@@ -1,5 +1,5 @@
 {
-  "name": "@certify/web",
+  "name": "@certaloom/web",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@certify/services": "*",
-    "@certify/shared": "*",
-    "@certify/ui": "*",
+    "@certaloom/services": "*",
+    "@certaloom/shared": "*",
+    "@certaloom/ui": "*",
     "@hookform/resolvers": "^3.9.1",
     "@tanstack/react-query": "^5.62.7",
     "lucide-react": "^0.468.0",

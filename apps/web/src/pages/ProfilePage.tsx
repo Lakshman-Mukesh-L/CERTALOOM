@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { profileUpdateSchema, type ProfileUpdateInput } from '@certify/shared';
-import { updateAvatar, updateProfile } from '@certify/services';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Textarea } from '@certify/ui';
+import { profileUpdateSchema, type ProfileUpdateInput } from '@certaloom/shared';
+import { updateAvatar, updateProfile } from '@certaloom/services';
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Textarea } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
 

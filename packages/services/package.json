@@ -1,5 +1,5 @@
 {
-  "name": "@certify/services",
+  "name": "@certaloom/services",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -11,14 +11,17 @@
     "./certificates": "./src/certificates/index.ts",
     "./storage": "./src/storage/index.ts",
     "./profiles": "./src/profiles/index.ts",
-    "./ai": "./src/ai/index.ts"
+    "./ai": "./src/ai/index.ts",
+    "./discovery": "./src/discovery/index.ts",
+    "./learning": "./src/learning/index.ts",
+    "./recommendations": "./src/recommendations/index.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@certify/shared": "*",
+    "@certaloom/shared": "*",
     "@supabase/supabase-js": "^2.49.1"
   }
 }

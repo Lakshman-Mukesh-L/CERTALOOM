@@ -5,7 +5,7 @@ import {
   type AIExtractionResult,
   type AIService,
   type CertificateMetadata,
-} from '@certify/shared';
+} from '@certaloom/shared';
 
 const CATEGORY_KEYWORDS: Array<{ category: string; keywords: string[] }> = [
   { category: 'Artificial Intelligence', keywords: ['artificial intelligence', 'generative ai', 'llm', 'prompt engineering', 'openai', 'gemini', 'ai '] },

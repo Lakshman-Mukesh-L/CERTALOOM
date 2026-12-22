@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { getProfile, signOut as serviceSignOut } from '@certify/services';
-import type { Profile } from '@certify/shared';
+import { getProfile, signOut as serviceSignOut } from '@certaloom/services';
+import type { Profile } from '@certaloom/shared';
 import { supabase } from '../lib/supabase';
 
 interface AuthContextValue {

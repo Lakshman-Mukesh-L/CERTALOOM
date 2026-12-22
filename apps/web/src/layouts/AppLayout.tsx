@@ -2,24 +2,34 @@ import { useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   Award,
+  BookOpenCheck,
+  Building2,
+  Compass,
   FolderLock,
   LayoutDashboard,
   LogOut,
   Menu,
   Moon,
   Settings,
+  Shield,
   ShieldCheck,
+  Sparkles,
   Sun,
   User,
   X,
 } from 'lucide-react';
-import { cn } from '@certify/ui';
+import { cn } from '@certaloom/ui';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/vault', label: 'Certificate Vault', icon: FolderLock },
+  { to: '/explore', label: 'Explore', icon: Compass },
+  { to: '/organizations', label: 'Organizations', icon: Building2 },
+  { to: '/learning', label: 'My Learning', icon: BookOpenCheck },
+  { to: '/assistant', label: 'AI Assistant', icon: Sparkles },
+  { to: '/admin', label: 'Admin', icon: Shield },
   { to: '/profile', label: 'Profile', icon: User },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -60,11 +70,11 @@ export function AppLayout() {
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5 dark:border-slate-800">
           <Link to="/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-              <Award className="h-4.5 w-4.5" />
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#172B4D] text-white shadow-sm dark:bg-[#315B85]">
+              <Award className="h-4 w-4" />
             </div>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              CERTIFY
+            <span className="text-base font-bold tracking-[0.06em] text-[#172033] dark:text-white">
+              CERTALOOM
             </span>
           </Link>
           <button
@@ -88,7 +98,7 @@ export function AppLayout() {
                   cn(
                     'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300'
+                      ? 'bg-[#EBF1F8] text-[#172B4D] dark:bg-[#315B85]/20 dark:text-[#C7DAED]'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   )
                 }
@@ -145,7 +155,7 @@ export function AppLayout() {
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
-              CERTIFY Workspace
+              CERTALOOM Workspace
             </span>
           </div>
 
