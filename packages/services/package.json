@@ -14,7 +14,8 @@
     "./ai": "./src/ai/index.ts",
     "./discovery": "./src/discovery/index.ts",
     "./learning": "./src/learning/index.ts",
-    "./recommendations": "./src/recommendations/index.ts"
+    "./recommendations": "./src/recommendations/index.ts",
+    "./verification": "./src/verification/index.ts"
   },
   "scripts": {
     "build": "tsc --noEmit",

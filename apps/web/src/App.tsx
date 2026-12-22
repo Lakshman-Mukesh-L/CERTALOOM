@@ -16,6 +16,10 @@ import { ComparePage } from './pages/ComparePage';
 import { LearningPage } from './pages/LearningPage';
 import { AIAssistantPage } from './pages/AIAssistantPage';
 import { SubmitCertificationPage } from './pages/SubmitCertificationPage';
+import { VerificationPage } from './pages/VerificationPage';
+import { VerificationDetailPage } from './pages/VerificationDetailPage';
+import { ReviewerPage } from './pages/ReviewerPage';
+import { PublicShowcaseViewPage, ShowcaseManagerPage } from './pages/ShowcasePage';
 import { AdminPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -40,6 +44,7 @@ export default function App() {
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/showcase/:slug" element={<PublicShowcaseViewPage />} />
 
               <Route element={<ProtectedRoute />}>
                 <Route element={<AppLayout />}>
@@ -52,6 +57,10 @@ export default function App() {
                   <Route path="/organizations/:slug" element={<OrganizationDetailPage />} />
                   <Route path="/compare" element={<ComparePage />} />
                   <Route path="/learning" element={<LearningPage />} />
+                  <Route path="/verification" element={<VerificationPage />} />
+                  <Route path="/verification/:id" element={<VerificationDetailPage />} />
+                  <Route path="/reviewer" element={<ReviewerPage />} />
+                  <Route path="/showcase" element={<ShowcaseManagerPage />} />
                   <Route path="/assistant" element={<AIAssistantPage />} />
                   <Route path="/submit" element={<SubmitCertificationPage />} />
                   <Route path="/admin" element={<AdminPage />} />

@@ -25,3 +25,13 @@ Forward-only migration adding:
 - `certification_sources` (official evidence links and check dates)
 - `user_saved_certifications`, `user_learning_plans` (links optionally to `certificates.id` with no duplicate creation), `user_skill_profiles` (strictly owner-scoped RLS)
 - `certification_submissions` (community suggestion & moderation queue)
+
+## Phase 03 Extension (`20261222000004_phase03_verification_trust.sql`)
+
+Forward-only migration adding:
+- `credential_verification_requests` (partial unique index prevents duplicate active requests per `certificate_id`; CHECK constraint for 8 statuses)
+- `credential_evidence` (owner & authorized reviewer RLS; scoped storage `SELECT` policy on `certificates` bucket strictly for submitted evidence files)
+- `issuer_verification_methods` (extends `organizations` with trust state & supported methods)
+- `credential_verification_reviews` (append-only internal reviewer decisions)
+- `credential_verification_events` (immutable status transition timeline)
+- `public_credential_showcase` (explicit opt-in public summary; NEVER exposes evidence files or internal notes)

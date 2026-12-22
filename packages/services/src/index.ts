@@ -7,3 +7,4 @@ export * from './ai/index.js';
 export * from './discovery/index.js';
 export * from './learning/index.js';
 export * from './recommendations/index.js';
+export * from './verification/index.js';
