@@ -1,0 +1,13 @@
+{
+  "name": "@certify/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tauri 2 desktop shell sharing the @certify/web UI and @certify/services business logic",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "certify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CERTIFY (CERTALOOM) — Secure Certificate Vault & Career Credential Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace @certify/web run dev",
+    "build": "npm --workspace @certify/shared run build && npm --workspace @certify/services run build && npm --workspace @certify/ui run build && npm --workspace @certify/web run build",
+    "build:web": "npm --workspace @certify/web run build",
+    "typecheck": "npm --workspace @certify/shared run typecheck && npm --workspace @certify/services run typecheck && npm --workspace @certify/ui run typecheck && npm --workspace @certify/web run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "desktop:dev": "npm --workspace @certify/desktop run dev",
+    "desktop:build": "npm --workspace @certify/desktop run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
