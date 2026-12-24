@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BadgeCheck, FileText } from 'lucide-react';
+import { ArrowRight, BadgeCheck } from 'lucide-react';
 import { Button } from '@certaloom/ui';
 import { useAuth } from '../hooks/useAuth';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { HeroRecord } from '../components/landing/HeroRecord';
 
 // What the vault actually does today. Each line maps to a shipped page.
 const capabilities = [
@@ -49,7 +50,7 @@ export function LandingPage() {
                     Sign in
                   </Button>
                 </Link>
-                <Link to="/register">
+                <Link to="/register" className="hidden sm:block">
                   <Button size="sm">Create account</Button>
                 </Link>
               </>
@@ -60,7 +61,7 @@ export function LandingPage() {
 
       <main>
         {/* Hero: the certificate face (Caslon) beside the record the product keeps. */}
-        <section className="mx-auto grid max-w-6xl items-center gap-14 px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-24">
+        <section className="mx-auto grid max-w-6xl items-center gap-16 overflow-x-clip px-4 pb-20 pt-14 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28 lg:pt-24">
           <div>
             <h1 className="font-serif text-[2.75rem] leading-[1.08] tracking-display sm:text-6xl lg:text-[4.5rem]">
               Every certificate you have earned, kept as one clear record.
@@ -87,7 +88,7 @@ export function LandingPage() {
             <p className="mt-5 text-sm text-muted">Free to use. Your files stay private to your account.</p>
           </div>
 
-          <ExampleRecord />
+          <HeroRecord />
         </section>
 
         {/* Capabilities as a ruled list rather than a card grid: it reads like a document. */}
@@ -165,48 +166,5 @@ export function LandingPage() {
         </div>
       </footer>
     </div>
-  );
-}
-
-/** A specimen of the record CERTALOOM keeps for each certificate, framed by the double-rule motif. */
-function ExampleRecord() {
-  return (
-    <figure className="mx-auto w-full max-w-md lg:mx-0">
-      <div className="frame-double rounded-[2px] bg-paper p-6 sm:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-rule">
-            <FileText className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400">
-            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            Verified
-          </span>
-        </div>
-        <p className="mt-6 font-serif text-[1.375rem] leading-snug">AWS Certified Solutions Architect – Associate</p>
-        <p className="mt-1 text-sm text-muted">Amazon Web Services</p>
-
-        <dl className="figures mt-6 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-5 text-sm">
-          <div>
-            <dt className="text-muted">Issued</dt>
-            <dd className="mt-0.5 font-medium">14 Mar 2025</dd>
-          </div>
-          <div>
-            <dt className="text-muted">Expires</dt>
-            <dd className="mt-0.5 font-medium">14 Mar 2028</dd>
-          </div>
-          <div className="col-span-2">
-            <dt className="text-muted">Credential ID</dt>
-            <dd className="mt-0.5 font-mono text-[13px]">AWS-SAA-C03-7F2K9QX1</dd>
-          </div>
-          <div className="col-span-2">
-            <dt className="text-muted">Original file</dt>
-            <dd className="mt-0.5">aws-saa-certificate.pdf, 412 KB</dd>
-          </div>
-        </dl>
-      </div>
-      <figcaption className="mt-5 text-center text-sm text-muted lg:text-left">
-        An example record. Yours are visible only to you.
-      </figcaption>
-    </figure>
   );
 }

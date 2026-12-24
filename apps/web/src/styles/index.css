@@ -95,3 +95,100 @@
     outline-offset: 4px;
   }
 }
+
+/* ---------- Landing hero motion (plays once; see HeroRecord.tsx) ---------- */
+
+/* Loom threads: faint, faded at the edges, woven in once. */
+.hero-loom {
+  opacity: 0.32;
+  -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 70%, transparent 100%);
+}
+.hero-loom.is-weaving path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes hero-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* One pass of the reader over the page while the file is read. */
+.hero-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: rgb(var(--ink) / 0.55);
+  box-shadow: 0 0 0 6px rgb(var(--ink) / 0.04);
+  animation: hero-scan 850ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  pointer-events: none;
+}
+@keyframes hero-scan {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(var(--scan-distance, 340px));
+    opacity: 0;
+  }
+}
+
+/* "Reading" indicator: dots that step only while the file is being read. */
+.hero-dots {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  vertical-align: bottom;
+  animation: hero-dots 900ms steps(4, end) infinite;
+}
+.hero-dots::before {
+  content: '...';
+}
+@keyframes hero-dots {
+  to {
+    width: 1.1em;
+  }
+}
+
+/* Typing caret for the credential ID. */
+.hero-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -2px;
+  background: rgb(var(--ink));
+}
+
+/* The verified seal lands like a rubber stamp: once. */
+.hero-stamp {
+  animation: hero-stamp 520ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes hero-stamp {
+  0% {
+    opacity: 0;
+    transform: translateZ(40px) scale(1.9) rotate(-10deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateZ(40px) scale(1) rotate(0deg);
+  }
+}
+
+/* Light moving across the paper as it tilts. */
+.hero-glint {
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  opacity: var(--glint, 0);
+  transition: opacity 300ms ease-out;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(var(--ink) / 0.07), transparent 45%);
+  mix-blend-mode: normal;
+}
