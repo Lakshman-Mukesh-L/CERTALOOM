@@ -2,10 +2,11 @@
   "name": "@certaloom/desktop",
   "version": "1.0.0",
   "private": true,
-  "description": "Tauri 2 desktop shell sharing the @certaloom/web UI and @certaloom/services business logic",
+  "description": "CERTALOOM Desktop: Tauri 2 shell for the desktop build of @certaloom/web (VITE_APP_TARGET=desktop), sharing @certaloom/services and the same Supabase backend",
   "scripts": {
     "dev": "tauri dev",
-    "build": "tauri build"
+    "build": "tauri build",
+    "icons": "tauri icon icons/app-icon.png --output src-tauri/icons"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.1.0"

@@ -1,9 +1,26 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { AppError } from '@certaloom/shared';
 
+/**
+ * Where the auth session is persisted. The web app uses the browser default (localStorage).
+ * The desktop app passes an adapter backed by the OS keychain (see apps/web/src/platform).
+ */
+export interface AuthStorageAdapter {
+  getItem(key: string): string | null | Promise<string | null>;
+  setItem(key: string, value: string): void | Promise<void>;
+  removeItem(key: string): void | Promise<void>;
+}
+
 export interface SupabaseConfig {
   url: string;
   anonKey: string;
+  /** Session store. Omit to use the browser default. */
+  storage?: AuthStorageAdapter;
+  /**
+   * Whether to read a session from the URL (email confirmation and recovery links).
+   * True on the web; false in the desktop app, which never receives auth redirects.
+   */
+  detectSessionInUrl?: boolean;
 }
 
 let cachedClient: SupabaseClient | null = null;
@@ -21,7 +38,8 @@ export function createCertaloomClient(config: SupabaseConfig): SupabaseClient {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
-      detectSessionInUrl: true,
+      detectSessionInUrl: config.detectSessionInUrl ?? true,
+      ...(config.storage ? { storage: config.storage } : {}),
     },
   });
 }

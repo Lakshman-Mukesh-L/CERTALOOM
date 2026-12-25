@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
@@ -14,6 +18,27 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@certaloom/shared": [
+        "./packages/shared/src/index.ts"
+      ],
+      "@certaloom/shared/*": [
+        "./packages/shared/src/*"
+      ],
+      "@certaloom/services": [
+        "./packages/services/src/index.ts"
+      ],
+      "@certaloom/services/*": [
+        "./packages/services/src/*"
+      ],
+      "@certaloom/ui": [
+        "./packages/ui/src/index.ts"
+      ],
+      "@certaloom/ui/*": [
+        "./packages/ui/src/*"
+      ]
+    }
   }
 }

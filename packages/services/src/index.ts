@@ -8,3 +8,4 @@ export * from './discovery/index.js';
 export * from './learning/index.js';
 export * from './recommendations/index.js';
 export * from './verification/index.js';
+export * from './desktop/index.js';

@@ -4,28 +4,67 @@
   "version": "1.0.0",
   "identifier": "com.certaloom.vault",
   "build": {
-    "beforeDevCommand": "npm --workspace @certaloom/web run dev",
-    "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "npm --workspace @certaloom/web run build",
-    "frontendDist": "../../web/dist"
+    "beforeDevCommand": {
+      "script": "npm --workspace @certaloom/web run dev:desktop",
+      "cwd": "../.."
+    },
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": {
+      "script": "npm --workspace @certaloom/web run build:desktop",
+      "cwd": "../.."
+    },
+    "frontendDist": "../../web/dist-desktop"
   },
   "app": {
-    "windows": [
-      {
-        "title": "CERTALOOM — Credentials. Connected.",
-        "width": 1280,
-        "height": 820,
-        "minWidth": 900,
-        "minHeight": 640,
-        "resizable": true
-      }
-    ],
+    "windows": [],
+    "withGlobalTauri": false,
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: https://*.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://*.supabase.co;"
+      "freezePrototype": false,
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost https://secdqrqshfjfadtutafm.supabase.co wss://secdqrqshfjfadtutafm.supabase.co",
+        "img-src": "'self' data: blob: https://secdqrqshfjfadtutafm.supabase.co",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self' data:",
+        "frame-src": "'self' blob: https://secdqrqshfjfadtutafm.supabase.co",
+        "object-src": "'none'",
+        "base-uri": "'self'",
+        "form-action": "'self'"
+      }
     }
   },
   "bundle": {
     "active": true,
-    "targets": "all"
+    "targets": "all",
+    "publisher": "CERTALOOM",
+    "copyright": "\u00a9 2026 CERTALOOM",
+    "category": "Productivity",
+    "shortDescription": "Credentials. Connected.",
+    "longDescription": "CERTALOOM Desktop keeps your certificates, licences and badges in a private vault, using the same account and records as the CERTALOOM website.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "digestAlgorithm": "sha256",
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0"
+        ]
+      }
+    }
   }
 }

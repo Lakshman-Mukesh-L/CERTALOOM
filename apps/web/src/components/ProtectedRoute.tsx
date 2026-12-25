@@ -3,7 +3,7 @@ import { useAuth } from '../hooks/useAuth';
 import { LogoMark } from './Logo';
 
 export function ProtectedRoute() {
-  const { user, loading } = useAuth();
+  const { user, loading, sessionEnded } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -18,7 +18,13 @@ export function ProtectedRoute() {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    return (
+      <Navigate
+        to="/login"
+        replace
+        state={{ from: location.pathname + location.search, reason: sessionEnded ? 'expired' : undefined }}
+      />
+    );
   }
 
   return <Outlet />;

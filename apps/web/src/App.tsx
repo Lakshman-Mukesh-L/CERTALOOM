@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AuthProvider } from './hooks/useAuth';
 import { ThemeProvider } from './hooks/useTheme';
@@ -6,6 +6,14 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppLayout } from './layouts/AppLayout';
 import { LandingPage } from './pages/LandingPage';
 import { ForgotPasswordPage, LoginPage, RegisterPage } from './pages/AuthPages';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
+import { DownloadPage } from './pages/DownloadPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { DesktopEntry } from './pages/DesktopEntry';
+import { AppErrorBoundary } from './components/AppErrorBoundary';
+import { DesktopLinkGuard } from './components/DesktopLinkGuard';
+import { APP_TARGET } from './platform';
+import { routeAvailability } from './routing';
 import { DashboardPage } from './pages/DashboardPage';
 import { VaultPage } from './pages/VaultPage';
 import { CertificateDetailPage } from './pages/CertificateDetailPage';
@@ -29,24 +37,36 @@ const queryClient = new QueryClient({
     queries: {
       staleTime: 30_000,
       retry: 1,
+      // Desktop and web read the same records: refresh when the window regains focus or the
+      // network returns, so a change made on one shows up on the other.
+      refetchOnWindowFocus: true,
+      refetchOnReconnect: true,
     },
   },
 });
+
+const routes = routeAvailability(APP_TARGET);
+const Router = routes.router === 'hash' ? HashRouter : BrowserRouter;
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
-          <BrowserRouter>
+          <Router>
+            <DesktopLinkGuard />
+            <AppErrorBoundary>
             <Routes>
-              <Route path="/" element={<LandingPage />} />
+              <Route path="/" element={routes.marketingLanding ? <LandingPage /> : <DesktopEntry />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-              <Route path="/showcase/:slug" element={<PublicShowcaseViewPage />} />
+              {routes.passwordResetLink && <Route path="/reset-password" element={<ResetPasswordPage />} />}
+              {routes.privacy && <Route path="/privacy" element={<PrivacyPage />} />}
+              {routes.publicShowcase && <Route path="/showcase/:slug" element={<PublicShowcaseViewPage />} />}
 
               <Route element={<ProtectedRoute />}>
+                {routes.desktopDownload && <Route path="/download" element={<DownloadPage />} />}
                 <Route element={<AppLayout />}>
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/vault" element={<VaultPage />} />
@@ -71,7 +91,8 @@ export default function App() {
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
-          </BrowserRouter>
+            </AppErrorBoundary>
+          </Router>
         </AuthProvider>
       </ThemeProvider>
     </QueryClientProvider>

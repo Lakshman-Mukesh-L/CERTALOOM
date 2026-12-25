@@ -11,6 +11,7 @@ import {
   Lock,
   LogOut,
   Menu,
+  Monitor,
   MessageSquareText,
   Moon,
   Settings,
@@ -28,6 +29,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { Logo } from '../components/Logo';
 import { ThemeToggle, useIsDark } from '../components/ThemeToggle';
+import { ConnectionBanner } from '../components/ConnectionBanner';
+import { IS_DESKTOP, getDesktopVersion } from '../platform';
 
 type NavItem = { to: string; label: string; icon: React.ComponentType<{ className?: string }> };
 
@@ -111,6 +114,13 @@ export function AppLayout() {
   });
   const canReview = roles.includes('admin') || roles.includes('moderator');
 
+  const { data: desktopVersion } = useQuery({
+    queryKey: ['desktop-version'],
+    queryFn: getDesktopVersion,
+    enabled: IS_DESKTOP,
+    staleTime: Infinity,
+  });
+
   // Close the mobile sheet on route change and on Escape.
   useEffect(() => setSidebarOpen(false), [location.pathname]);
   useEffect(() => {
@@ -190,9 +200,21 @@ export function AppLayout() {
         </nav>
 
         <div className="shrink-0 border-t border-paper/15 p-3">
-          <p className="flex items-center gap-2 px-3 pb-3 text-xs text-paper/55">
+          {!IS_DESKTOP && (
+            <Link
+              to="/download"
+              onClick={close}
+              className="mb-2 flex min-h-[40px] items-center gap-3 rounded px-3 text-sm text-paper/70 transition-colors hover:bg-paper/10 hover:text-paper"
+            >
+              <Monitor className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
+              Get the desktop app
+            </Link>
+          )}
+          <p className="flex items-center gap-2 px-3 pb-3 text-xs text-paper/60">
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Your vault is private to your account
+            {IS_DESKTOP && desktopVersion
+              ? `CERTALOOM Desktop ${desktopVersion}. Your vault is private.`
+              : 'Your vault is private to your account'}
           </p>
           <div className="flex items-center gap-3 px-2 py-1.5">
             <span
@@ -226,6 +248,7 @@ export function AppLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        <ConnectionBanner />
         {/* Mobile bar only: on desktop the sidebar carries everything. */}
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-rule bg-paper px-2 lg:hidden">
           <button
