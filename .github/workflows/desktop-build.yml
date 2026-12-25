@@ -92,7 +92,7 @@ jobs:
             (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() | Set-Content -NoNewline "$($_.FullName).sha256"
             Write-Host "$($_.Name): $(Get-Content "$($_.FullName).sha256")"
           }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: certaloom-windows-unsigned
           path: |

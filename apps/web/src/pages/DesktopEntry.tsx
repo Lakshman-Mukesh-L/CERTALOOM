@@ -5,7 +5,7 @@ import { LogoMark } from '../components/Logo';
 /**
  * The desktop app's start screen. It never shows the marketing page: while the saved session
  * is restored from the OS credential store it shows the mark, then opens the workspace or
- * the sign-in screen. The personalised welcome screen is Phase 03.2 and is not built here.
+ * the sign-in screen. Signed-in users land on the personalised welcome screen (Phase 03.2).
  */
 export function DesktopEntry() {
   const { user, loading, sessionEnded } = useAuth();
@@ -21,6 +21,6 @@ export function DesktopEntry() {
     );
   }
 
-  if (user) return <Navigate to="/dashboard" replace />;
-  return <Navigate to="/login" replace state={{ reason: sessionEnded ? 'expired' : undefined }} />;
+  if (user) return <Navigate to="/welcome" replace />;
+  return <Navigate to="/login" replace state={{ from: '/welcome', reason: sessionEnded ? 'expired' : undefined }} />;
 }

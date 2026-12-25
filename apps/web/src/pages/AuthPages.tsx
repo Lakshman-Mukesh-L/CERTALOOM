@@ -18,13 +18,18 @@ import { supabase } from '../lib/supabase';
 import { authRedirectUrl, IS_DESKTOP } from '../platform';
 import { Logo } from '../components/Logo';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { routeAvailability } from '../routing';
+import { APP_TARGET } from '../platform';
+
+// Desktop opens the welcome screen after sign-in; the website opens the overview.
+const SIGNED_IN_HOME = routeAvailability(APP_TARGET).signedInHome;
 
 export function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const navState = location.state as { from?: unknown; reason?: string } | null;
   // Only same-site paths are accepted, so a crafted link cannot redirect off-site after sign-in.
-  const returnTo = sanitizeReturnPath(navState?.from);
+  const returnTo = sanitizeReturnPath(navState?.from, SIGNED_IN_HOME);
   const sessionExpired = navState?.reason === 'expired';
   const [serverError, setServerError] = useState<string | null>(null);
   const {
@@ -104,7 +109,7 @@ export function LoginPage() {
 export function RegisterPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const returnTo = sanitizeReturnPath((location.state as { from?: unknown } | null)?.from);
+  const returnTo = sanitizeReturnPath((location.state as { from?: unknown } | null)?.from, SIGNED_IN_HOME);
   const [serverError, setServerError] = useState<string | null>(null);
   const [verificationSent, setVerificationSent] = useState(false);
 

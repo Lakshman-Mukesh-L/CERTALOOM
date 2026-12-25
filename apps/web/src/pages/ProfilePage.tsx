@@ -6,9 +6,11 @@ import { updateAvatar, updateProfile } from '@certaloom/services';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Textarea } from '@certaloom/ui';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../hooks/useAuth';
+import { useQueryClient } from '@tanstack/react-query';
 
 export function ProfilePage() {
   const { user, profile, refreshProfile } = useAuth();
+  const queryClient = useQueryClient();
   const [status, setStatus] = useState<string | null>(null);
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url ?? '');
 
@@ -48,6 +50,8 @@ export function ProfilePage() {
         await updateAvatar(supabase, user.id, avatarUrl.trim() || null);
       }
       await refreshProfile();
+      // The welcome screen reads the profile as a query; refresh it too.
+      void queryClient.invalidateQueries({ queryKey: ['profile'] });
       setStatus('Profile updated successfully.');
     } catch (err) {
       setStatus(err instanceof Error ? err.message : 'Unable to update profile.');

@@ -12,6 +12,10 @@ export interface RouteAvailability {
   passwordResetLink: boolean;
   privacy: boolean;
   publicShowcase: boolean;
+  /** Phase 03.2: the personalised welcome screen shown after sign-in (desktop only). */
+  welcome: boolean;
+  /** Where signed-in users land when no other page was requested. */
+  signedInHome: '/welcome' | '/dashboard';
   /** HashRouter on desktop: works on every platform's custom protocol without server rewrites. */
   router: 'browser' | 'hash';
 }
@@ -24,6 +28,8 @@ export function routeAvailability(target: AppTarget): RouteAvailability {
       passwordResetLink: false,
       privacy: true,
       publicShowcase: true,
+      welcome: true,
+      signedInHome: '/welcome',
       router: 'hash',
     };
   }
@@ -33,6 +39,8 @@ export function routeAvailability(target: AppTarget): RouteAvailability {
     passwordResetLink: true,
     privacy: true,
     publicShowcase: true,
+    welcome: false,
+    signedInHome: '/dashboard',
     router: 'browser',
   };
 }

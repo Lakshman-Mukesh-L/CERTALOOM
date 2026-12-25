@@ -152,6 +152,9 @@ export function AppLayout() {
     .join('');
 
   const close = () => setSidebarOpen(false);
+  // On desktop the logo returns to the welcome screen; on the web it opens the overview.
+  const homePath = IS_DESKTOP ? '/welcome' : '/dashboard';
+  const homeLabel = IS_DESKTOP ? 'CERTALOOM welcome screen' : 'CERTALOOM overview';
 
   return (
     <div className="flex min-h-screen bg-paper">
@@ -176,7 +179,7 @@ export function AppLayout() {
         )}
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-5">
-          <Link to="/dashboard" onClick={close} aria-label="CERTALOOM overview">
+          <Link to={homePath} onClick={close} aria-label={homeLabel}>
             <Logo tone="inverse" />
           </Link>
           <button
@@ -261,7 +264,7 @@ export function AppLayout() {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link to="/dashboard" aria-label="CERTALOOM overview">
+          <Link to={homePath} aria-label={homeLabel}>
             <Logo />
           </Link>
           <ThemeToggle className="h-11 w-11" />

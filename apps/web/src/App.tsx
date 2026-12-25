@@ -10,6 +10,8 @@ import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { DownloadPage } from './pages/DownloadPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { DesktopEntry } from './pages/DesktopEntry';
+import { WelcomePage } from './pages/WelcomePage';
+import { UserCacheGuard } from './components/UserCacheGuard';
 import { AppErrorBoundary } from './components/AppErrorBoundary';
 import { DesktopLinkGuard } from './components/DesktopLinkGuard';
 import { APP_TARGET } from './platform';
@@ -53,6 +55,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AuthProvider>
+          <UserCacheGuard />
           <Router>
             <DesktopLinkGuard />
             <AppErrorBoundary>
@@ -67,6 +70,7 @@ export default function App() {
 
               <Route element={<ProtectedRoute />}>
                 {routes.desktopDownload && <Route path="/download" element={<DownloadPage />} />}
+                {routes.welcome && <Route path="/welcome" element={<WelcomePage />} />}
                 <Route element={<AppLayout />}>
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/vault" element={<VaultPage />} />
