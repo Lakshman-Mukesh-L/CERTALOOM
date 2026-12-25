@@ -5,7 +5,8 @@
 # Releases are UNSIGNED test builds until a code-signing certificate is configured
 # (see docs/PHASE_03_1_BUILD_AND_RELEASE.md). Do not present them as production releases.
 #
-# Required repository variables (Settings > Secrets and variables > Actions > Variables):
+# Required repository variables (Settings > Secrets and variables > Actions > Variables,
+# or the Secrets tab; either works):
 #   VITE_SUPABASE_URL       e.g. https://secdqrqshfjfadtutafm.supabase.co
 #   VITE_SUPABASE_ANON_KEY  the publishable key (public by design; never the service-role key)
 name: Desktop build
@@ -29,8 +30,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-  VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+  # Read from repository Variables, or from Secrets if they were added there instead.
+  VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+  VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
   VITE_PUBLIC_SITE_URL: https://certaloom.vercel.app
 
 jobs:
@@ -38,8 +40,8 @@ jobs:
     name: Typecheck, tests and Rust tests
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -62,15 +64,16 @@ jobs:
     needs: verify
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Check build variables are set
         shell: pwsh
         run: |
           if (-not $env:VITE_SUPABASE_URL -or -not $env:VITE_SUPABASE_ANON_KEY) {
-            Write-Error "Set the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY repository variables."
+            Write-Host "VITE_SUPABASE_URL set: $([bool]$env:VITE_SUPABASE_URL)  VITE_SUPABASE_ANON_KEY set: $([bool]$env:VITE_SUPABASE_ANON_KEY)"
+            Write-Error "Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under Settings > Secrets and variables > Actions (Variables or Secrets tab), at repository level, spelled exactly like this."
             exit 1
           }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
